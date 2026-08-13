@@ -10,60 +10,56 @@
 :root {
   --navy: #193A5F;
   --blue: #3EA3DC;
-  --light: #D4EDFC;
   --bg: #eef5fb;
-  --text: #1a2533;
-  --muted: #4a5c6e;
+  --text: #142033;
+  --muted: #3d4f61;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh;
   font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.2rem; line-height: 1.65;
   color: var(--text);
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, #cfe8f8 0%, transparent 55%),
     linear-gradient(180deg, #f7fbfe 0%, var(--bg) 100%);
 }
-.wrap {
-  max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem;
-}
+.wrap { max-width: 780px; margin: 0 auto; padding: 2.2rem 1.2rem 3rem; }
 .badge {
   display: inline-block; font-family: "Space Grotesk", sans-serif;
-  font-size: .8rem; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--blue); font-weight: 700; margin-bottom: .6rem;
+  font-size: 1rem; color: var(--navy); font-weight: 700; margin-bottom: .75rem;
 }
 h1 {
-  font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 4vw, 2.35rem);
-  line-height: 1.2; margin: 0 0 .75rem; color: var(--navy);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+  line-height: 1.2; margin: 0 0 .9rem; color: var(--navy);
 }
-.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.75rem; line-height: 1.55; }
-.actions { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
+.lead { font-size: 1.3rem; color: var(--muted); margin: 0 0 1.8rem; }
+.actions { display: grid; gap: 1rem; margin-bottom: 1.8rem; }
 .btn {
-  display: flex; align-items: center; justify-content: center; gap: .65rem;
+  display: flex; align-items: center; justify-content: center;
   text-decoration: none; text-align: center;
-  border-radius: 16px; padding: 1.15rem 1.25rem;
-  font-size: 1.2rem; font-weight: 700; font-family: inherit;
-  border: 2px solid transparent; transition: transform .12s ease, box-shadow .12s ease;
+  border-radius: 18px; padding: 1.35rem 1.4rem; min-height: 4rem;
+  font-size: 1.35rem; font-weight: 700; font-family: inherit;
+  border: 3px solid transparent;
 }
-.btn:hover { transform: translateY(-2px); }
 .btn-primary {
   background: var(--navy); color: #fff;
-  box-shadow: 0 10px 28px rgba(25,58,95,.28);
+  box-shadow: 0 12px 30px rgba(25,58,95,.3);
 }
-.btn-primary:hover { box-shadow: 0 14px 32px rgba(25,58,95,.35); }
 .btn-secondary {
-  background: #fff; color: var(--navy); border-color: #9ecae8;
-  box-shadow: 0 6px 20px rgba(25,58,95,.08);
+  background: #fff; color: var(--navy); border-color: #7eb8de;
+  font-size: 1.15rem; min-height: 3.4rem; padding: 1rem 1.2rem;
 }
 .hint {
-  background: #fff; border: 1px solid #c8dff0; border-radius: 14px;
-  padding: 1.1rem 1.2rem; margin-bottom: 1rem;
+  background: #fff; border: 2px solid #b7d4ea; border-radius: 16px;
+  padding: 1.25rem 1.35rem; margin-bottom: 1.1rem;
 }
-.hint h2 { margin: 0 0 .55rem; font-size: 1.05rem; color: var(--navy); font-family: "Space Grotesk", sans-serif; }
-.hint ol { margin: 0; padding-left: 1.2rem; color: var(--muted); }
-.hint li { margin: .35rem 0; font-size: 1.02rem; }
-.note { color: var(--muted); font-size: .95rem; margin: 0; }
-.foot { margin-top: 1.5rem; font-size: .88rem; color: #6a7c8e; }
+.hint h2 { margin: 0 0 .7rem; font-size: 1.25rem; color: var(--navy); font-family: "Space Grotesk", sans-serif; }
+.hint ol { margin: 0; padding-left: 1.35rem; color: var(--muted); }
+.hint li { margin: .55rem 0; font-size: 1.15rem; }
+.note { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.foot { margin-top: 1.6rem; font-size: 1rem; color: #556779; }
 </style>
 </head>
 <body>
@@ -71,28 +67,29 @@ h1 {
     <div class="badge">Město Kopřivnice · spis pro znalce</div>
     <h1>MŠ Pionýrská — 2-ethylhexanol</h1>
     <p class="lead">
-      Vše je online. Nemusíte nic rozbalovat z Discu ani instalovat program.
-      Stačí otevřít spis v prohlížeči, klikat na dokumenty a případně je stáhnout.
+      Vše je přímo v prohlížeči. Nic nemusíte instalovat ani rozbalovat ze schránky.
+      Nejdřív otevřete spis — dokumenty se otevírají kliknutím.
     </p>
 
     <div class="actions">
-      <a class="btn btn-primary" href="00_START-HERE.html">Otevřít spis (začít zde)</a>
-      <a class="btn btn-secondary" href="https://github.com/taiemnik/pionyrska/archive/refs/heads/main.zip">Stáhnout celý balík (ZIP)</a>
+      <a class="btn btn-primary" href="00_START-HERE.html">1. Otevřít spis</a>
+      <a class="btn btn-secondary" href="https://github.com/taiemnik/pionyrska/archive/refs/heads/main.zip">2. Stáhnout vše do počítače</a>
     </div>
 
     <div class="hint">
-      <h2>Jak to používat (3 kroky)</h2>
+      <h2>Jak pokračovat</h2>
       <ol>
-        <li>Klikněte na <strong>Otevřít spis</strong>.</li>
-        <li>V textu klikněte na modré pilulky — dokument se otevře v okně, složka ukáže seznam.</li>
-        <li>V okně dokumentu použijte <strong>Stáhnout</strong>, pokud chcete soubor do počítače.
-            Celý balík najednou = tlačítko ZIP výše.</li>
+        <li>Klikněte na velké tlačítko <strong>Otevřít spis</strong>.</li>
+        <li>V textu klikněte na <strong>modré tlačítko</strong> — otevře se dokument nebo seznam ze složky.</li>
+        <li>Chcete soubor do počítače? Použijte tlačítko <strong>Stáhnout</strong>.
+            Chcete vše najednou? Tlačítko č. 2 výše.</li>
+        <li>Okno zavřete tlačítkem <strong>Zavřít</strong> (nebo klávesou Escape).</li>
       </ol>
     </div>
 
     <p class="note">
-      Projektová dokumentace, stavební deník, měření, reklamace a ostatní přílohy
-      jsou uvnitř spisu v katalogu — otevření i stažení po jednom souboru.
+      Projektová dokumentace, stavební deník, měření i reklamace jsou uvnitř spisu.
+      Když se dokument v okně neukáže, stačí ho stáhnout.
     </p>
     <p class="foot">Objednatel: Město Kopřivnice · podklady k odbornému posouzení</p>
   </div>

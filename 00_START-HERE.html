@@ -134,29 +134,87 @@ ul.docs li { margin: .32rem 0; }
   .doc-viewer-panel, .folder-viewer-panel { margin: .5rem; width: calc(100vw - 1rem); height: calc(100vh - 1rem); }
 }
 
-<style>
-.cta-bar {
-  display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0 0;
+/* === Senior / low-tech UX === */
+body { font-size: 1.125rem; line-height: 1.7; }
+.sidebar { width: 300px; padding: 1.15rem; }
+.nav-title { font-size: 1.15rem; }
+.nav-subtitle { font-size: 1rem; color: #3d4f61; }
+.nav-links a {
+  font-size: 1.05rem; color: #2a3d50; padding: .55rem .65rem; margin: .2rem 0;
+  border: 1px solid transparent;
 }
+.nav-links a:hover, .nav-links a.active { border-color: #9ecae8; }
+.nav-links li.nav-cat { display: none !important; }
+.hero h1 { font-size: clamp(1.65rem, 2.8vw, 2.2rem); }
+.hero .lead { font-size: 1.15rem; color: #3d4f61; }
+.section-num { font-size: .9rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; }
+.muted { font-size: 1.05rem; color: #3d4f61; }
+.meta span { font-size: .95rem; padding: .35rem .7rem; }
+table.data { font-size: 1.05rem; }
+table.data th, table.data td { padding: .65rem .7rem; }
+table.data thead th { font-size: 1rem; }
+.doc-open, button.doc-folder, a.file-link, a.doc-dl {
+  display: inline-flex !important; align-items: center;
+  min-height: 2.6rem; padding: .45rem .85rem !important;
+  border-width: 2px !important; border-radius: 12px !important;
+  font-size: 1.05rem !important; font-weight: 700 !important;
+  text-decoration: none !important; margin: .15rem .1rem;
+  line-height: 1.35 !important;
+}
+.doc-open {
+  background: #e7f3fb !important; border-color: #2f7eb8 !important; color: #0b3d66 !important;
+}
+button.doc-folder {
+  background: #fff8e8 !important; border-color: #c48a1a !important; color: #5c3d00 !important;
+}
+a.file-link {
+  background: #e7f3fb !important; border: 2px solid #2f7eb8 !important;
+  color: #0b3d66 !important; border-bottom-style: solid !important;
+}
+a.doc-dl {
+  background: #fff !important; border-color: #5a7a94 !important; color: #1a3044 !important;
+}
+.doc-open::before { content: "Otevřít: "; font-weight: 700; }
+button.doc-folder::before { content: "Složka: "; font-weight: 700; }
+.doc-actions { display: inline-flex; gap: .4rem; align-items: center; flex-wrap: wrap; vertical-align: middle; }
+.cta-bar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.1rem 0 0; }
 .cta-bar a {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: .7rem 1.1rem; border-radius: 999px; font-weight: 700;
-  text-decoration: none; font-size: 1rem;
+  min-height: 3rem; padding: .75rem 1.25rem; border-radius: 14px;
+  font-weight: 700; text-decoration: none; font-size: 1.1rem;
 }
-.cta-bar .cta-dl {
-  background: #fff; color: var(--accent); border: 2px solid #7eb8de;
+.cta-bar .cta-dl { background: #fff; color: var(--accent); border: 3px solid #2f7eb8; }
+.cta-bar .cta-home { background: var(--accent-soft); color: var(--accent); border: 2px solid #9ecae8; }
+.doc-viewer-header, .folder-viewer-header { padding: .9rem 1rem; gap: .7rem; flex-wrap: wrap; }
+.doc-viewer-header h3, .folder-viewer-header h3 { font-size: 1.15rem; white-space: normal; }
+.doc-viewer-actions a, .doc-viewer-actions button,
+.folder-viewer-actions a, .folder-viewer-actions button {
+  min-height: 2.8rem; padding: .55rem 1.1rem !important;
+  font-size: 1.1rem !important; border-width: 2px; border-radius: 12px;
 }
-.cta-bar .cta-home {
-  background: var(--accent-soft); color: var(--accent); border: 2px solid transparent;
+.doc-viewer-actions button#doc-viewer-close,
+.folder-viewer-actions button#folder-viewer-close {
+  min-width: 6.5rem; background: var(--accent) !important; color: #fff !important;
+  border-color: var(--accent) !important; font-weight: 700;
 }
-.doc-actions { display: inline-flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
-a.doc-dl {
-  display: inline; border: 1px solid #b7d4ea; background: #fff; color: #0f4f83;
-  padding: .12rem .45rem; border-radius: 999px; font-size: .85rem; font-weight: 600;
-  text-decoration: none;
+.pdf-fallback {
+  display: none; padding: 1rem 1.2rem; background: #fff7ed; border-top: 2px solid #c2410c;
+  font-size: 1.1rem; color: #5c3d00;
 }
-a.doc-dl:hover { background: var(--accent-soft); }
-</style>
+.pdf-fallback.visible { display: block; }
+.you-are-here {
+  position: sticky; top: 0; z-index: 50;
+  background: #193A5F; color: #fff; padding: .55rem 1rem;
+  font-size: 1.05rem; font-weight: 700; border-radius: 0 0 10px 10px;
+  margin: 0 0 1rem;
+}
+@media (max-width: 900px) {
+  .sidebar { width: 100%; }
+  .nav-links a { font-size: 1.1rem; padding: .65rem .75rem; }
+  table.data { display: block; overflow-x: auto; }
+}
 
 </style>
 </head>
@@ -174,20 +232,21 @@ a.doc-dl:hover { background: var(--accent-soft); }
 <li><a href="#uvahy">V. Úvahy města</a></li>
 <li><a href="#prilohy">VI. Katalog příloh</a></li>
 <li><a href="#kontakty">VII. Kontakty</a></li>
-<li><a href="#cat-01">01 Smlouvy a změny NH</a></li>
-<li><a href="#cat-02">02 Projektant a PD</a></li>
-<li><a href="#cat-03">03 Stavební deník</a></li>
-<li><a href="#cat-04">04 Materiály / TDS</a></li>
-<li><a href="#cat-05">05 Testy a vyjádření</a></li>
-<li><a href="#cat-06">06 Měření 2-EH</a></li>
-<li><a href="#cat-07">07 Reklamace a KHS</a></li>
+<li class="nav-cat"><a href="#cat-01">01 Smlouvy a změny NH</a></li>
+<li class="nav-cat"><a href="#cat-02">02 Projektant a PD</a></li>
+<li class="nav-cat"><a href="#cat-03">03 Stavební deník</a></li>
+<li class="nav-cat"><a href="#cat-04">04 Materiály / TDS</a></li>
+<li class="nav-cat"><a href="#cat-05">05 Testy a vyjádření</a></li>
+<li class="nav-cat"><a href="#cat-06">06 Měření 2-EH</a></li>
+<li class="nav-cat"><a href="#cat-07">07 Reklamace a KHS</a></li>
     </ul>
     <p style="margin-top:1rem;font-size:.78rem;color:var(--text-muted);border-top:1px solid var(--border);padding-top:.8rem">
-      Klik = náhled. U každého souboru je i tlačítko Stáhnout. Celý balík = ZIP nahoře.
+      Modré tlačítko = dokument. Žluté = složka se seznamem. Vždy je i Stáhnout. Zavřít okno = tlačítko Zavřít.
     </p>
   </aside>
 
   <main class="main">
+    <div id="you-are-here" class="you-are-here">Jste zde: Úvod</div>
     <header class="hero" id="uvod">
       <div class="memo-label">Spis objednatele pro znalce</div>
       <h1>MŠ Pionýrská — 2-ethylhexanol v interiéru</h1>
@@ -207,8 +266,8 @@ a.doc-dl:hover { background: var(--accent-soft); }
         <span><a href="https://zakazky.koprivnice.cz/contract_display_607.html" target="_blank" rel="noopener">E-ZAK 607</a></span>
       </div>
       <div class="cta-bar">
-        <a class="cta-dl" href="https://github.com/taiemnik/pionyrska/archive/refs/heads/main.zip">Stáhnout celý balík (ZIP)</a>
-        <a class="cta-home" href="index.html">Úvodní stránka</a>
+        <a class="cta-dl" href="https://github.com/taiemnik/pionyrska/archive/refs/heads/main.zip">Stáhnout vše do počítače</a>
+        <a class="cta-home" href="index.html">Zpět na úvod</a>
       </div>
     </header>
 
@@ -480,10 +539,11 @@ a.doc-dl:hover { background: var(--accent-soft); }
       <h3 id="doc-viewer-title">Dokument</h3>
       <div class="doc-viewer-actions">
         <a id="doc-viewer-tab" href="#" target="_blank" rel="noopener" download>Stáhnout soubor</a>
-        <button type="button" id="doc-viewer-close" aria-label="Zavřít">×</button>
+        <button type="button" id="doc-viewer-close" aria-label="Zavřít">Zavřít</button>
       </div>
     </div>
     <iframe id="doc-viewer-frame" title="Náhled PDF"></iframe>
+    <div id="pdf-fallback" class="pdf-fallback">Pokud se dokument v okně neukáže, klikněte na <strong>Stáhnout soubor</strong>.</div>
     <img id="doc-viewer-image" alt="">
   </div>
 </div>
@@ -495,7 +555,7 @@ a.doc-dl:hover { background: var(--accent-soft); }
       <h3 id="folder-viewer-title">Složka</h3>
       <div class="folder-viewer-actions">
         <a id="folder-viewer-jump" href="#prilohy">V katalogu</a>
-        <button type="button" id="folder-viewer-close" aria-label="Zavřít">×</button>
+        <button type="button" id="folder-viewer-close" aria-label="Zavřít">Zavřít</button>
       </div>
     </div>
     <div id="folder-viewer-list"></div>
@@ -532,6 +592,9 @@ a.doc-dl:hover { background: var(--accent-soft); }
   }
 
   function openDoc(src, kind, label) {
+    var pdfFallback = document.getElementById("pdf-fallback");
+    if (pdfFallback) pdfFallback.classList.add("visible");
+
     title.textContent = label || src.split("/").pop();
     tab.href = src;
     viewer.classList.remove("hidden");
@@ -652,6 +715,26 @@ a.doc-dl:hover { background: var(--accent-soft); }
     });
   }
   enhanceDocRows(document);
+
+  var here = document.getElementById("you-are-here");
+  var labelMap = {
+    uvod: "Úvod",
+    pribeh: "I. Příběh",
+    chronologie: "II. Chronologie",
+    komunikace: "III. Aktéři a komunikace",
+    otazky: "IV. Otázky znalci",
+    uvahy: "V. Úvahy města",
+    prilohy: "VI. Katalog příloh",
+    kontakty: "VII. Kontakty"
+  };
+  var _setActive = setActive;
+  setActive = function (id) {
+    _setActive(id);
+    if (here) {
+      var label = labelMap[id] || (id && id.indexOf("cat-") === 0 ? "VI. Katalog příloh" : id);
+      here.textContent = "Jste zde: " + label;
+    }
+  };
 
   updateActive();
 })();
