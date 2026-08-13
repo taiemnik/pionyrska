@@ -1,0 +1,961 @@
+{
+  "01_Smlouvy-zmeny-NH": [
+    {
+      "num": 1,
+      "file": "01_SoD_79-2024_NH_stavby.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf",
+      "label": "SoD_79-2024_NH_stavby",
+      "sort": "20240402"
+    },
+    {
+      "num": 2,
+      "file": "02_Dodatek-01_NH.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/02_Dodatek-01_NH.pdf",
+      "label": "Dodatek-01_NH",
+      "sort": "20240522"
+    },
+    {
+      "num": 3,
+      "file": "03_Dodatek-02_NH.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/03_Dodatek-02_NH.pdf",
+      "label": "Dodatek-02_NH",
+      "sort": "20240626"
+    },
+    {
+      "num": 4,
+      "file": "04_ZL_15.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/04_ZL_15.pdf",
+      "label": "ZL_15",
+      "sort": "20240715"
+    },
+    {
+      "num": 5,
+      "file": "05_ZL_15.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/05_ZL_15.pdf",
+      "label": "ZL_15",
+      "sort": "20240715"
+    },
+    {
+      "num": 6,
+      "file": "06_ZL_16.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/06_ZL_16.pdf",
+      "label": "ZL_16",
+      "sort": "20240716"
+    },
+    {
+      "num": 7,
+      "file": "07_ZL_17.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/07_ZL_17.pdf",
+      "label": "ZL_17",
+      "sort": "20240717"
+    },
+    {
+      "num": 8,
+      "file": "08_ZL_18.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/08_ZL_18.pdf",
+      "label": "ZL_18",
+      "sort": "20240718"
+    },
+    {
+      "num": 9,
+      "file": "09_ZL_19.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/09_ZL_19.pdf",
+      "label": "ZL_19",
+      "sort": "20240719"
+    },
+    {
+      "num": 10,
+      "file": "10_ZL_19.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/10_ZL_19.pdf",
+      "label": "ZL_19",
+      "sort": "20240719"
+    },
+    {
+      "num": 11,
+      "file": "11_ZL_20.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/11_ZL_20.pdf",
+      "label": "ZL_20",
+      "sort": "20240720"
+    },
+    {
+      "num": 12,
+      "file": "12_ZL_21.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/12_ZL_21.pdf",
+      "label": "ZL_21",
+      "sort": "20240721"
+    },
+    {
+      "num": 13,
+      "file": "13_ZL_22.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf",
+      "label": "ZL_22",
+      "sort": "20240722"
+    },
+    {
+      "num": 14,
+      "file": "14_ZL_23.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/14_ZL_23.pdf",
+      "label": "ZL_23",
+      "sort": "20240723"
+    },
+    {
+      "num": 15,
+      "file": "15_ZL_24.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/15_ZL_24.pdf",
+      "label": "ZL_24",
+      "sort": "20240724"
+    },
+    {
+      "num": 16,
+      "file": "16_Dodatek-03_NH.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/16_Dodatek-03_NH.pdf",
+      "label": "Dodatek-03_NH",
+      "sort": "20240780"
+    },
+    {
+      "num": 17,
+      "file": "17_Dodatek-03_NH.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/17_Dodatek-03_NH.pdf",
+      "label": "Dodatek-03_NH",
+      "sort": "20240780"
+    },
+    {
+      "num": 18,
+      "file": "18_ZL_25.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/18_ZL_25.pdf",
+      "label": "ZL_25",
+      "sort": "20240801"
+    },
+    {
+      "num": 19,
+      "file": "19_ZL_26.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/19_ZL_26.pdf",
+      "label": "ZL_26",
+      "sort": "20240802"
+    },
+    {
+      "num": 20,
+      "file": "20_ZL_27.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/20_ZL_27.pdf",
+      "label": "ZL_27",
+      "sort": "20240803"
+    },
+    {
+      "num": 21,
+      "file": "21_ZL_27.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/21_ZL_27.pdf",
+      "label": "ZL_27",
+      "sort": "20240803"
+    },
+    {
+      "num": 22,
+      "file": "22_ZL_28.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/22_ZL_28.pdf",
+      "label": "ZL_28",
+      "sort": "20240804"
+    },
+    {
+      "num": 23,
+      "file": "23_ZL_29.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/23_ZL_29.pdf",
+      "label": "ZL_29",
+      "sort": "20240805"
+    },
+    {
+      "num": 24,
+      "file": "24_ZL_30.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/24_ZL_30.pdf",
+      "label": "ZL_30",
+      "sort": "20240806"
+    },
+    {
+      "num": 25,
+      "file": "25_ZL_31.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/25_ZL_31.pdf",
+      "label": "ZL_31",
+      "sort": "20240807"
+    },
+    {
+      "num": 26,
+      "file": "26_Dodatek-04_NH.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/26_Dodatek-04_NH.pdf",
+      "label": "Dodatek-04_NH",
+      "sort": "20240810"
+    },
+    {
+      "num": 27,
+      "file": "27_Zapis_o_predani_dila_2024-08-19.pdf",
+      "rel": "prilohy/01_Smlouvy-zmeny-NH/27_Zapis_o_predani_dila_2024-08-19.pdf",
+      "label": "Zapis_o_predani_dila_2024-08-19",
+      "sort": "20240819"
+    }
+  ],
+  "02_Projektant-a-PD": [
+    {
+      "num": 1,
+      "file": "01_220111_-_MŠ_Pionýrská_-rekonstrukce_ZTI_a_vytápění,_ul._Pion.xlsx",
+      "rel": "prilohy/02_Projektant-a-PD/01_220111_-_MŠ_Pionýrská_-rekonstrukce_ZTI_a_vytápění,_ul._Pion.xlsx",
+      "label": "220111_-_MŠ_Pionýrská_-rekonstrukce_ZTI_a_vytápění,_ul._Pion",
+      "sort": "2022PD00"
+    },
+    {
+      "num": 2,
+      "file": "02_D.1.4.2_Výkaz_výměr.xlsx",
+      "rel": "prilohy/02_Projektant-a-PD/02_D.1.4.2_Výkaz_výměr.xlsx",
+      "label": "D.1.4.2_Výkaz_výměr",
+      "sort": "2022PD00"
+    },
+    {
+      "num": 3,
+      "file": "03_Příloha_č._1_PD_MŠ_Pionýrská_Rekon._ZTI_a_vytápění.rar",
+      "rel": "prilohy/02_Projektant-a-PD/03_Příloha_č._1_PD_MŠ_Pionýrská_Rekon._ZTI_a_vytápění.rar",
+      "label": "Příloha_č._1_PD_MŠ_Pionýrská_Rekon._ZTI_a_vytápění",
+      "sort": "2022PD00"
+    },
+    {
+      "num": 4,
+      "file": "04_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_A.Průvodní_zpráva.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/04_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_A.Průvodní_zpráva.pdf",
+      "label": "rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_A.Průvodní_zpráva",
+      "sort": "2022PD01"
+    },
+    {
+      "num": 5,
+      "file": "05_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_B.Souhrnná_technick.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/05_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_B.Souhrnná_technick.pdf",
+      "label": "rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_B.Souhrnná_technick",
+      "sort": "2022PD02"
+    },
+    {
+      "num": 6,
+      "file": "06_D.1.1__101-Kopřivnice,MŠ_Pionýrská_Rekons._ZTI_a_vytápění.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/06_D.1.1__101-Kopřivnice,MŠ_Pionýrská_Rekons._ZTI_a_vytápění.pdf",
+      "label": "D.1.1__101-Kopřivnice,MŠ_Pionýrská_Rekons._ZTI_a_vytápění",
+      "sort": "2022PD10"
+    },
+    {
+      "num": 7,
+      "file": "07_D.1.1__102-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/07_D.1.1__102-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.1__102-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 8,
+      "file": "08_D.1.1__103-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/08_D.1.1__103-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.1__103-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 9,
+      "file": "09_D.1.1__104-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/09_D.1.1__104-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.1__104-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 10,
+      "file": "10_D.1.1__105-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/10_D.1.1__105-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.1__105-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 11,
+      "file": "11_D.1.1__106-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/11_D.1.1__106-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.1__106-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 12,
+      "file": "12_D.1.4.1__300-MŠ_Pionýrská,Kopřivnice_vytápění_seznam.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/12_D.1.4.1__300-MŠ_Pionýrská,Kopřivnice_vytápění_seznam.pdf",
+      "label": "D.1.4.1__300-MŠ_Pionýrská,Kopřivnice_vytápění_seznam",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 13,
+      "file": "13_D.1.4.1__301-MŠ_Pionýrská,Kopřivnice_vytápění_TZ.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/13_D.1.4.1__301-MŠ_Pionýrská,Kopřivnice_vytápění_TZ.pdf",
+      "label": "D.1.4.1__301-MŠ_Pionýrská,Kopřivnice_vytápění_TZ",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 14,
+      "file": "14_D.1.4.1__301A-MŠ_Pionýrská,Kopřivnice_vytápění_Výpočet_tepe.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/14_D.1.4.1__301A-MŠ_Pionýrská,Kopřivnice_vytápění_Výpočet_tepe.pdf",
+      "label": "D.1.4.1__301A-MŠ_Pionýrská,Kopřivnice_vytápění_Výpočet_tepe",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 15,
+      "file": "15_D.1.4.1__301B-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/15_D.1.4.1__301B-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf",
+      "label": "D.1.4.1__301B-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 16,
+      "file": "16_D.1.4.1__301C-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/16_D.1.4.1__301C-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf",
+      "label": "D.1.4.1__301C-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 17,
+      "file": "17_D.1.4.1__301D-MŠ_Pionýrská,Kopřivnice_Podlahové_vytápění_Ta.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/17_D.1.4.1__301D-MŠ_Pionýrská,Kopřivnice_Podlahové_vytápění_Ta.pdf",
+      "label": "D.1.4.1__301D-MŠ_Pionýrská,Kopřivnice_Podlahové_vytápění_Ta",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 18,
+      "file": "18_D.1.4.1__302Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/18_D.1.4.1__302Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.1__302Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 19,
+      "file": "19_D.1.4.1__303-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/19_D.1.4.1__303-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.1__303-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 20,
+      "file": "20_D.1.4.1__304-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/20_D.1.4.1__304-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.1__304-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 21,
+      "file": "21_D.1.4.1__305-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/21_D.1.4.1__305-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.1__305-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 22,
+      "file": "22_D.1.4.1__306-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/22_D.1.4.1__306-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.1__306-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 23,
+      "file": "23_D.1.4.2__400-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/23_D.1.4.2__400-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__400-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 24,
+      "file": "24_D.1.4.2__401-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/24_D.1.4.2__401-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI.pdf",
+      "label": "D.1.4.2__401-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 25,
+      "file": "25_D.1.4.2__402-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/25_D.1.4.2__402-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__402-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 26,
+      "file": "26_D.1.4.2__403-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/26_D.1.4.2__403-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__403-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 27,
+      "file": "27_D.1.4.2__404-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/27_D.1.4.2__404-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__404-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 28,
+      "file": "28_D.1.4.2__405-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/28_D.1.4.2__405-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__405-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 29,
+      "file": "29_D.1.4.2__406-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/29_D.1.4.2__406-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__406-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 30,
+      "file": "30_D.1.4.2__407-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/30_D.1.4.2__407-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__407-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 31,
+      "file": "31_D.1.4.2__408-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/31_D.1.4.2__408-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__408-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 32,
+      "file": "32_D.1.4.2__409-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/32_D.1.4.2__409-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf",
+      "label": "D.1.4.2__409-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-",
+      "sort": "2022PD20"
+    },
+    {
+      "num": 33,
+      "file": "33_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.docx",
+      "rel": "prilohy/02_Projektant-a-PD/33_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.docx",
+      "label": "D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 34,
+      "file": "34_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/34_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 35,
+      "file": "35_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.dwg",
+      "rel": "prilohy/02_Projektant-a-PD/35_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.dwg",
+      "label": "D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 36,
+      "file": "36_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/36_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 37,
+      "file": "37_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/37_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 38,
+      "file": "38_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.xlsx",
+      "rel": "prilohy/02_Projektant-a-PD/38_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.xlsx",
+      "label": "D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 39,
+      "file": "39_D.1.4.2 Mě__D.1.4.2-04_Schéma_rozvaděče_RMAR1.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/39_D.1.4.2 Mě__D.1.4.2-04_Schéma_rozvaděče_RMAR1.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2-04_Schéma_rozvaděče_RMAR1",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 40,
+      "file": "40_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.dwg",
+      "rel": "prilohy/02_Projektant-a-PD/40_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.dwg",
+      "label": "D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 41,
+      "file": "41_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/41_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 42,
+      "file": "42_D.1.4.2 Mě__D.1.4.2_Obsah_dokumentace.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/42_D.1.4.2 Mě__D.1.4.2_Obsah_dokumentace.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2_Obsah_dokumentace",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 43,
+      "file": "43_D.1.4.2 Mě__D.1.4.2_Titulní_list.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/43_D.1.4.2 Mě__D.1.4.2_Titulní_list.pdf",
+      "label": "D.1.4.2 Mě__D.1.4.2_Titulní_list",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 44,
+      "file": "44_D.1.4.2 Mě__D.1.4.2_Titulní_listy.dwg",
+      "rel": "prilohy/02_Projektant-a-PD/44_D.1.4.2 Mě__D.1.4.2_Titulní_listy.dwg",
+      "label": "D.1.4.2 Mě__D.1.4.2_Titulní_listy",
+      "sort": "2022PD40"
+    },
+    {
+      "num": 45,
+      "file": "45_D.1.3__22-017_MŠ_Pionýrská_-_ZTI_a_vytápění,_Kopřivnice_D.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/45_D.1.3__22-017_MŠ_Pionýrská_-_ZTI_a_vytápění,_Kopřivnice_D.pdf",
+      "label": "D.1.3__22-017_MŠ_Pionýrská_-_ZTI_a_vytápění,_Kopřivnice_D",
+      "sort": "2022PD50"
+    },
+    {
+      "num": 46,
+      "file": "46_D.1.3__22-017_titulka_MŠ_Pionýrská_Kopřivnice_DSP.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/46_D.1.3__22-017_titulka_MŠ_Pionýrská_Kopřivnice_DSP.pdf",
+      "label": "D.1.3__22-017_titulka_MŠ_Pionýrská_Kopřivnice_DSP",
+      "sort": "2022PD50"
+    },
+    {
+      "num": 47,
+      "file": "47_PD_smlouva_Jerakasova.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/47_PD_smlouva_Jerakasova.pdf",
+      "label": "PD_smlouva_Jerakasova",
+      "sort": "20230101"
+    },
+    {
+      "num": 48,
+      "file": "48_PD_dodatek_1_Jerakasova.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/48_PD_dodatek_1_Jerakasova.pdf",
+      "label": "PD_dodatek_1_Jerakasova",
+      "sort": "20230110"
+    },
+    {
+      "num": 49,
+      "file": "49_TDS_prikazni_smlouva_podepsana.pdf",
+      "rel": "prilohy/02_Projektant-a-PD/49_TDS_prikazni_smlouva_podepsana.pdf",
+      "label": "TDS_prikazni_smlouva_podepsana",
+      "sort": "20230120"
+    }
+  ],
+  "03_Stavebni-denik": [
+    {
+      "num": 1,
+      "file": "01_Stavebni_denik_komplet.pdf",
+      "rel": "prilohy/03_Stavebni-denik/01_Stavebni_denik_komplet.pdf",
+      "label": "Stavebni_denik_komplet",
+      "sort": "20240500"
+    },
+    {
+      "num": 2,
+      "file": "02_Stavebni_denik_11801-11806.pdf",
+      "rel": "prilohy/03_Stavebni-denik/02_Stavebni_denik_11801-11806.pdf",
+      "label": "Stavebni_denik_11801-11806",
+      "sort": "20240501"
+    },
+    {
+      "num": 3,
+      "file": "03_Stavebni_denik_list_1.pdf",
+      "rel": "prilohy/03_Stavebni-denik/03_Stavebni_denik_list_1.pdf",
+      "label": "Stavebni_denik_list_1",
+      "sort": "20240502"
+    },
+    {
+      "num": 4,
+      "file": "04_Foto_predani_staveniste_2024-05-13.jpg",
+      "rel": "prilohy/03_Stavebni-denik/04_Foto_predani_staveniste_2024-05-13.jpg",
+      "label": "Foto_predani_staveniste_2024-05-13",
+      "sort": "20240819"
+    },
+    {
+      "num": 5,
+      "file": "05_Stavebni_denik_sken_0001.pdf",
+      "rel": "prilohy/03_Stavebni-denik/05_Stavebni_denik_sken_0001.pdf",
+      "label": "Stavebni_denik_sken_0001",
+      "sort": "202511180001"
+    },
+    {
+      "num": 6,
+      "file": "06_Stavebni_denik_sken_0002.pdf",
+      "rel": "prilohy/03_Stavebni-denik/06_Stavebni_denik_sken_0002.pdf",
+      "label": "Stavebni_denik_sken_0002",
+      "sort": "202511180002"
+    },
+    {
+      "num": 7,
+      "file": "07_Stavebni_denik_sken_0003.pdf",
+      "rel": "prilohy/03_Stavebni-denik/07_Stavebni_denik_sken_0003.pdf",
+      "label": "Stavebni_denik_sken_0003",
+      "sort": "202511180003"
+    },
+    {
+      "num": 8,
+      "file": "08_Stavebni_denik_sken_0004.pdf",
+      "rel": "prilohy/03_Stavebni-denik/08_Stavebni_denik_sken_0004.pdf",
+      "label": "Stavebni_denik_sken_0004",
+      "sort": "202511180004"
+    },
+    {
+      "num": 9,
+      "file": "09_Stavebni_denik_sken_0005.pdf",
+      "rel": "prilohy/03_Stavebni-denik/09_Stavebni_denik_sken_0005.pdf",
+      "label": "Stavebni_denik_sken_0005",
+      "sort": "202511180005"
+    },
+    {
+      "num": 10,
+      "file": "10_Stavebni_denik_sken_0006.pdf",
+      "rel": "prilohy/03_Stavebni-denik/10_Stavebni_denik_sken_0006.pdf",
+      "label": "Stavebni_denik_sken_0006",
+      "sort": "202511180006"
+    },
+    {
+      "num": 11,
+      "file": "11_Stavebni_denik_sken_0007.pdf",
+      "rel": "prilohy/03_Stavebni-denik/11_Stavebni_denik_sken_0007.pdf",
+      "label": "Stavebni_denik_sken_0007",
+      "sort": "202511180007"
+    },
+    {
+      "num": 12,
+      "file": "12_Stavebni_denik_sken_0008.pdf",
+      "rel": "prilohy/03_Stavebni-denik/12_Stavebni_denik_sken_0008.pdf",
+      "label": "Stavebni_denik_sken_0008",
+      "sort": "202511180008"
+    },
+    {
+      "num": 13,
+      "file": "13_Stavebni_denik_sken_0009.pdf",
+      "rel": "prilohy/03_Stavebni-denik/13_Stavebni_denik_sken_0009.pdf",
+      "label": "Stavebni_denik_sken_0009",
+      "sort": "202511180009"
+    },
+    {
+      "num": 14,
+      "file": "14_Stavebni_denik_sken_0010.pdf",
+      "rel": "prilohy/03_Stavebni-denik/14_Stavebni_denik_sken_0010.pdf",
+      "label": "Stavebni_denik_sken_0010",
+      "sort": "202511180010"
+    },
+    {
+      "num": 15,
+      "file": "15_Stavebni_denik_sken_0011.pdf",
+      "rel": "prilohy/03_Stavebni-denik/15_Stavebni_denik_sken_0011.pdf",
+      "label": "Stavebni_denik_sken_0011",
+      "sort": "202511180011"
+    },
+    {
+      "num": 16,
+      "file": "16_Stavebni_denik_sken_0012.pdf",
+      "rel": "prilohy/03_Stavebni-denik/16_Stavebni_denik_sken_0012.pdf",
+      "label": "Stavebni_denik_sken_0012",
+      "sort": "202511180012"
+    },
+    {
+      "num": 17,
+      "file": "17_Stavebni_denik_sken_0013.pdf",
+      "rel": "prilohy/03_Stavebni-denik/17_Stavebni_denik_sken_0013.pdf",
+      "label": "Stavebni_denik_sken_0013",
+      "sort": "202511180013"
+    },
+    {
+      "num": 18,
+      "file": "18_Stavebni_denik_sken_0014.pdf",
+      "rel": "prilohy/03_Stavebni-denik/18_Stavebni_denik_sken_0014.pdf",
+      "label": "Stavebni_denik_sken_0014",
+      "sort": "202511180014"
+    }
+  ],
+  "04_Materialy-TDS": [
+    {
+      "num": 1,
+      "file": "01_NPS_deska_podlahove_vytapeni.pdf",
+      "rel": "prilohy/04_Materialy-TDS/01_NPS_deska_podlahove_vytapeni.pdf",
+      "label": "NPS_deska_podlahove_vytapeni",
+      "sort": "20240701"
+    },
+    {
+      "num": 2,
+      "file": "02_EPS200.pdf",
+      "rel": "prilohy/04_Materialy-TDS/02_EPS200.pdf",
+      "label": "EPS200",
+      "sort": "20240702"
+    },
+    {
+      "num": 3,
+      "file": "03_24_Beton-1.pdf",
+      "rel": "prilohy/04_Materialy-TDS/03_24_Beton-1.pdf",
+      "label": "24_Beton-1",
+      "sort": "20240703"
+    },
+    {
+      "num": 4,
+      "file": "04_24_Trubka_pro_podlahové_vytápění-1.pdf",
+      "rel": "prilohy/04_Materialy-TDS/04_24_Trubka_pro_podlahové_vytápění-1.pdf",
+      "label": "24_Trubka_pro_podlahové_vytápění-1",
+      "sort": "20240704"
+    },
+    {
+      "num": 5,
+      "file": "05_27_vinyl_NEROK.pdf",
+      "rel": "prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf",
+      "label": "27_vinyl_NEROK",
+      "sort": "20240705"
+    },
+    {
+      "num": 6,
+      "file": "06_29_Lepidlo_na_vinyl.pdf",
+      "rel": "prilohy/04_Materialy-TDS/06_29_Lepidlo_na_vinyl.pdf",
+      "label": "29_Lepidlo_na_vinyl",
+      "sort": "20240706"
+    },
+    {
+      "num": 7,
+      "file": "07_Fermacell.pdf",
+      "rel": "prilohy/04_Materialy-TDS/07_Fermacell.pdf",
+      "label": "Fermacell",
+      "sort": "20240707"
+    },
+    {
+      "num": 8,
+      "file": "08_Koberec_ATOZ.pdf",
+      "rel": "prilohy/04_Materialy-TDS/08_Koberec_ATOZ.pdf",
+      "label": "Koberec_ATOZ",
+      "sort": "20240708"
+    },
+    {
+      "num": 9,
+      "file": "09_UZIN_KE2000S_TDS.pdf",
+      "rel": "prilohy/04_Materialy-TDS/09_UZIN_KE2000S_TDS.pdf",
+      "label": "UZIN_KE2000S_TDS",
+      "sort": "20240709"
+    },
+    {
+      "num": 10,
+      "file": "10_UZIN_PE480_TDS.pdf",
+      "rel": "prilohy/04_Materialy-TDS/10_UZIN_PE480_TDS.pdf",
+      "label": "UZIN_PE480_TDS",
+      "sort": "20240710"
+    },
+    {
+      "num": 11,
+      "file": "11_UZIN_PE480_navod.pdf",
+      "rel": "prilohy/04_Materialy-TDS/11_UZIN_PE480_navod.pdf",
+      "label": "UZIN_PE480_navod",
+      "sort": "20240711"
+    },
+    {
+      "num": 12,
+      "file": "12_Gerflor-vyber-krytiny.pdf",
+      "rel": "prilohy/04_Materialy-TDS/12_Gerflor-vyber-krytiny.pdf",
+      "label": "Gerflor-vyber-krytiny",
+      "sort": "20240720"
+    },
+    {
+      "num": 13,
+      "file": "13_Srovnani-krytin.pdf",
+      "rel": "prilohy/04_Materialy-TDS/13_Srovnani-krytin.pdf",
+      "label": "Srovnani-krytin",
+      "sort": "20240720"
+    }
+  ],
+  "05_Testy-vyjadreni": [
+    {
+      "num": 1,
+      "file": "01_UZIN_doporuceni_lepidla_Gerflor_2019.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/01_UZIN_doporuceni_lepidla_Gerflor_2019.pdf",
+      "label": "UZIN_doporuceni_lepidla_Gerflor_2019",
+      "sort": "20191101"
+    },
+    {
+      "num": 2,
+      "file": "02_Gerflor_lab_DA-25-0911.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/02_Gerflor_lab_DA-25-0911.pdf",
+      "label": "Gerflor_lab_DA-25-0911",
+      "sort": "20260106"
+    },
+    {
+      "num": 3,
+      "file": "03_TESTSTAV_zapis_vzorku.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/03_TESTSTAV_zapis_vzorku.pdf",
+      "label": "TESTSTAV_zapis_vzorku",
+      "sort": "20260108"
+    },
+    {
+      "num": 4,
+      "file": "04_TESTSTAV_zprava_0015-26.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/04_TESTSTAV_zprava_0015-26.pdf",
+      "label": "TESTSTAV_zprava_0015-26",
+      "sort": "20260113"
+    },
+    {
+      "num": 5,
+      "file": "05_UZIN_CRM7162_odour_complaint.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/05_UZIN_CRM7162_odour_complaint.pdf",
+      "label": "UZIN_CRM7162_odour_complaint",
+      "sort": "20260113b"
+    },
+    {
+      "num": 6,
+      "file": "06_Komunikace_kombinace_materialu.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/06_Komunikace_kombinace_materialu.pdf",
+      "label": "Komunikace_kombinace_materialu",
+      "sort": "20260120"
+    },
+    {
+      "num": 7,
+      "file": "07_UZIN_vyjadreni_2026-04-16.pdf",
+      "rel": "prilohy/05_Testy-vyjadreni/07_UZIN_vyjadreni_2026-04-16.pdf",
+      "label": "UZIN_vyjadreni_2026-04-16",
+      "sort": "20260416"
+    }
+  ],
+  "06_Mereni-2EH": [
+    {
+      "num": 1,
+      "file": "01_Mereni_ZU_2025-11-19.pdf",
+      "rel": "prilohy/06_Mereni-2EH/01_Mereni_ZU_2025-11-19.pdf",
+      "label": "Mereni_ZU_2025-11-19",
+      "sort": "20251119"
+    },
+    {
+      "num": 2,
+      "file": "02_Mereni_ZU_2026-01-13.pdf",
+      "rel": "prilohy/06_Mereni-2EH/02_Mereni_ZU_2026-01-13.pdf",
+      "label": "Mereni_ZU_2026-01-13",
+      "sort": "20260113"
+    },
+    {
+      "num": 3,
+      "file": "03_Mereni_ZU_2026-03-24.pdf",
+      "rel": "prilohy/06_Mereni-2EH/03_Mereni_ZU_2026-03-24.pdf",
+      "label": "Mereni_ZU_2026-03-24",
+      "sort": "20260324"
+    },
+    {
+      "num": 4,
+      "file": "04_Mereni_ZU_2026-05-13.pdf",
+      "rel": "prilohy/06_Mereni-2EH/04_Mereni_ZU_2026-05-13.pdf",
+      "label": "Mereni_ZU_2026-05-13",
+      "sort": "20260513"
+    },
+    {
+      "num": 5,
+      "file": "05_Mereni_ZU_2026-07-01.pdf",
+      "rel": "prilohy/06_Mereni-2EH/05_Mereni_ZU_2026-07-01.pdf",
+      "label": "Mereni_ZU_2026-07-01",
+      "sort": "20260701"
+    }
+  ],
+  "07_Reklamace-KHS": [
+    {
+      "num": 1,
+      "file": "01_Gerflor_instrukce_pokladka_max28C.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/01_Gerflor_instrukce_pokladka_max28C.pdf",
+      "label": "Gerflor_instrukce_pokladka_max28C",
+      "sort": "2024GER01"
+    },
+    {
+      "num": 2,
+      "file": "02_Reklamace_1_zapach.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/02_Reklamace_1_zapach.pdf",
+      "label": "Reklamace_1_zapach",
+      "sort": "20250813"
+    },
+    {
+      "num": 3,
+      "file": "03_Vyzva_doplneni_postupu.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/03_Vyzva_doplneni_postupu.pdf",
+      "label": "Vyzva_doplneni_postupu",
+      "sort": "20251020"
+    },
+    {
+      "num": 4,
+      "file": "04_NH_stav_reklamace.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/04_NH_stav_reklamace.pdf",
+      "label": "NH_stav_reklamace",
+      "sort": "20251030"
+    },
+    {
+      "num": 5,
+      "file": "05_KHS_prikaz_a_protokol.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/05_KHS_prikaz_a_protokol.pdf",
+      "label": "KHS_prikaz_a_protokol",
+      "sort": "20251209"
+    },
+    {
+      "num": 6,
+      "file": "06_Reklamace_2_2EH.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/06_Reklamace_2_2EH.pdf",
+      "label": "Reklamace_2_2EH",
+      "sort": "20251215"
+    },
+    {
+      "num": 7,
+      "file": "07_NH_zadost_upresneni.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/07_NH_zadost_upresneni.pdf",
+      "label": "NH_zadost_upresneni",
+      "sort": "20251217"
+    },
+    {
+      "num": 8,
+      "file": "08_foto_třídy_3.jpeg",
+      "rel": "prilohy/07_Reklamace-KHS/08_foto_třídy_3.jpeg",
+      "label": "foto_třídy_3",
+      "sort": "2025FOTO"
+    },
+    {
+      "num": 9,
+      "file": "09_Reklamace_upresneni.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/09_Reklamace_upresneni.pdf",
+      "label": "Reklamace_upresneni",
+      "sort": "20260203"
+    },
+    {
+      "num": 10,
+      "file": "10_NH_vyjadreni_sanace.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/10_NH_vyjadreni_sanace.pdf",
+      "label": "NH_vyjadreni_sanace",
+      "sort": "20260206"
+    },
+    {
+      "num": 11,
+      "file": "11_NH_vyjadreni_II_sanace.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/11_NH_vyjadreni_II_sanace.pdf",
+      "label": "NH_vyjadreni_II_sanace",
+      "sort": "20260402"
+    },
+    {
+      "num": 12,
+      "file": "12_Reklamace_mesto.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/12_Reklamace_mesto.pdf",
+      "label": "Reklamace_mesto",
+      "sort": "20260423"
+    },
+    {
+      "num": 13,
+      "file": "13_NH_vyjadreni_III.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/13_NH_vyjadreni_III.pdf",
+      "label": "NH_vyjadreni_III",
+      "sort": "20260428"
+    },
+    {
+      "num": 14,
+      "file": "14_Pozvanka_jednani.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/14_Pozvanka_jednani.pdf",
+      "label": "Pozvanka_jednani",
+      "sort": "20260625a"
+    },
+    {
+      "num": 15,
+      "file": "15_NH_mail_jednani.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/15_NH_mail_jednani.pdf",
+      "label": "NH_mail_jednani",
+      "sort": "20260625b"
+    },
+    {
+      "num": 16,
+      "file": "16_Vysledky_mereni_vyzva_NH.pdf",
+      "rel": "prilohy/07_Reklamace-KHS/16_Vysledky_mereni_vyzva_NH.pdf",
+      "label": "Vysledky_mereni_vyzva_NH",
+      "sort": "20260720"
+    }
+  ]
+}

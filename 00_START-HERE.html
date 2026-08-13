@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MŠ Pionýrská · Spis pro znalce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --kop-navy: #193A5F;
+  --kop-blue: #3EA3DC;
+  --kop-light: #D4EDFC;
+  --bg: #f5f8fc;
+  --bg-card: #ffffff;
+  --text: #1a2533;
+  --text-muted: #5a6a7a;
+  --accent: var(--kop-navy);
+  --accent-soft: var(--kop-light);
+  --border: #c8dff0;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(25, 58, 95, .07);
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --warn: #7a3e00;
+  --warnbg: #fff7ed;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+.layout { display: flex; gap: 1.6rem; max-width: 1180px; margin: 0 auto; padding: 1.2rem; }
+.sidebar {
+  width: 270px; position: sticky; top: 0.8rem; align-self: flex-start;
+  background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--kop-blue);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 1rem;
+  max-height: calc(100vh - 1.6rem); overflow: auto;
+}
+.nav-title { font-family: var(--font-display); font-weight: 700; color: var(--accent); margin: 0 0 .3rem; display: block; text-decoration: none; }
+.nav-subtitle { color: var(--text-muted); font-size: .85rem; margin-bottom: .9rem; }
+.nav-links { list-style: none; margin: 0; padding: 0; }
+.nav-links li { margin: .15rem 0; }
+.nav-links a { display: block; text-decoration: none; color: var(--text-muted); border-radius: 6px; padding: .28rem .45rem; font-size: .84rem; }
+.nav-links a:hover { background: var(--accent-soft); color: var(--accent); }
+.nav-links a.active {
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--kop-blue);
+}
+.main { flex: 1; min-width: 0; }
+.hero {
+  background: linear-gradient(180deg, #fff 0%, #f5f8fc 100%);
+  border: 1px solid var(--border); border-top: 4px solid var(--kop-blue);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: 1.6rem 1.7rem 1.9rem; margin-bottom: 1.5rem;
+}
+.memo-label { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kop-blue); font-family: var(--font-display); }
+.hero h1 { margin: .35rem 0 .6rem; font-family: var(--font-display); color: var(--accent); font-size: clamp(1.45rem, 2.6vw, 2.05rem); }
+.hero .lead { color: var(--text-muted); margin: 0; max-width: 820px; }
+.meta { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.meta span { background: var(--accent-soft); color: #284766; border-radius: 999px; padding: .2rem .55rem; font-size: .82rem; }
+.meta a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+section { margin-bottom: 1.6rem; scroll-margin-top: 1.2rem; }
+.section-num { font-family: var(--font-display); color: var(--kop-blue); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .4rem; display: block; }
+h2 { margin: 0 0 .85rem; font-family: var(--font-display); color: var(--accent); }
+h3 { margin: 0 0 .5rem; font-family: var(--font-display); color: var(--accent); font-size: 1.05rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; margin-bottom: .85rem; }
+.muted { color: var(--text-muted); font-size: .9rem; margin: 0 0 .55rem; }
+.warning-box { background: var(--warnbg); border-left: 4px solid #c2410c; border-radius: 0 var(--radius) var(--radius) 0; padding: .85rem 1rem; margin: .8rem 0; }
+.hyp-box { background: #fffbeb; border-left: 4px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; padding: .85rem 1rem; margin: .8rem 0; }
+.insight-box { background: #eef6fc; border-left: 4px solid var(--kop-blue); border-radius: 0 var(--radius) var(--radius) 0; padding: .85rem 1rem; margin: .8rem 0; }
+.two-col { display: grid; gap: 1rem; margin: .6rem 0 0; }
+@media (min-width: 800px) { .two-col { grid-template-columns: 1fr 1fr; } }
+.two-col ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+ol.story > li { margin: .5rem 0; }
+table.data { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0; }
+table.data th, table.data td { border: 1px solid var(--border); padding: .4rem .5rem; text-align: left; vertical-align: top; }
+table.data th { background: var(--accent-soft); }
+table.data thead th { font-size: .82rem; }
+hr.soft { border: 0; border-top: 1px solid var(--border); margin: 1rem 0; }
+.doc-open {
+  display: inline; border: 1px solid #9ecae8; background: #eef6fc; color: #0f4f83;
+  padding: .12rem .45rem; border-radius: 999px; font-size: inherit; font-weight: 600;
+  cursor: pointer; font-family: inherit; line-height: 1.5;
+}
+.doc-open:hover { background: var(--accent-soft); }
+button.doc-folder {
+  display: inline; border: 1px solid #7eb8de; background: linear-gradient(180deg, #fff 0%, #e8f4fb 100%);
+  color: var(--accent); padding: .12rem .55rem; border-radius: 999px; font-size: inherit; font-weight: 700;
+  cursor: pointer; font-family: inherit; line-height: 1.5; box-shadow: 0 1px 0 rgba(25,58,95,.06);
+}
+button.doc-folder:hover { background: var(--accent-soft); border-color: var(--kop-blue); }
+a.file-link { color: #0f4f83; font-weight: 600; text-decoration: none; border-bottom: 1px dashed #9ecae8; }
+a.file-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+ul.docs { list-style: none; padding: 0; margin: .35rem 0 0; }
+ul.docs li { margin: .32rem 0; }
+.contacts { display: grid; gap: .8rem; }
+@media (min-width: 700px) { .contacts { grid-template-columns: 1fr 1fr; } }
+.contact-card { border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; background: #fff; }
+.doc-viewer, .folder-viewer { position: fixed; inset: 0; display: flex; align-items: stretch; justify-content: center; }
+.doc-viewer { z-index: 1100; }
+.folder-viewer { z-index: 1000; }
+.doc-viewer.hidden, .folder-viewer.hidden { display: none; }
+.doc-viewer-backdrop, .folder-viewer-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, .55); }
+.doc-viewer-panel, .folder-viewer-panel {
+  position: relative; z-index: 1; margin: 1rem; width: min(1100px, calc(100vw - 2rem)); height: calc(100vh - 2rem);
+  background: #fff; border-radius: var(--radius-lg); box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.folder-viewer-panel { width: min(720px, calc(100vw - 2rem)); height: min(85vh, calc(100vh - 2rem)); margin: auto; }
+.doc-viewer-header, .folder-viewer-header {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: #f8fbff; flex-shrink: 0;
+}
+.doc-viewer-header h3, .folder-viewer-header h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-viewer-actions, .folder-viewer-actions { display: flex; gap: .5rem; align-items: center; flex-shrink: 0; }
+.doc-viewer-actions a, .doc-viewer-actions button,
+.folder-viewer-actions a, .folder-viewer-actions button {
+  border: 1px solid var(--border); background: #fff; color: var(--accent); border-radius: 999px;
+  padding: .35rem .75rem; cursor: pointer; font-size: .85rem; text-decoration: none;
+}
+.doc-viewer-actions button#doc-viewer-close,
+.folder-viewer-actions button#folder-viewer-close { font-size: 1.1rem; line-height: 1; padding: .2rem .55rem; }
+#doc-viewer-frame { flex: 1; width: 100%; border: 0; background: #525659; }
+#doc-viewer-image { flex: 1; object-fit: contain; background: #111; width: 100%; display: none; }
+#doc-viewer-image.visible { display: block; }
+#folder-viewer-list { flex: 1; overflow: auto; padding: .85rem 1.1rem 1.2rem; }
+#folder-viewer-list ul.docs { margin: 0; }
+#folder-viewer-list .folder-hint { color: var(--text-muted); font-size: .88rem; margin: 0 0 .75rem; }
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; position: static; max-height: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .nav-links li { margin: 0; }
+  .doc-viewer-panel, .folder-viewer-panel { margin: .5rem; width: calc(100vw - 1rem); height: calc(100vh - 1rem); }
+}
+
+<style>
+.cta-bar {
+  display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0 0;
+}
+.cta-bar a {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .7rem 1.1rem; border-radius: 999px; font-weight: 700;
+  text-decoration: none; font-size: 1rem;
+}
+.cta-bar .cta-dl {
+  background: #fff; color: var(--accent); border: 2px solid #7eb8de;
+}
+.cta-bar .cta-home {
+  background: var(--accent-soft); color: var(--accent); border: 2px solid transparent;
+}
+.doc-actions { display: inline-flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+a.doc-dl {
+  display: inline; border: 1px solid #b7d4ea; background: #fff; color: #0f4f83;
+  padding: .12rem .45rem; border-radius: 999px; font-size: .85rem; font-weight: 600;
+  text-decoration: none;
+}
+a.doc-dl:hover { background: var(--accent-soft); }
+</style>
+
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="nav-title" href="#uvod">MŠ Pionýrská · znalec</a>
+    <div class="nav-subtitle">Objednatel: Město Kopřivnice · 10. 8. 2026</div>
+    <ul class="nav-links">
+<li><a href="#uvod">Úvod</a></li>
+<li><a href="#pribeh">I. Příběh</a></li>
+<li><a href="#chronologie">II. Chronologie</a></li>
+<li><a href="#komunikace">III. Aktéři a komunikace</a></li>
+<li><a href="#otazky">IV. Otázky znalci</a></li>
+<li><a href="#uvahy">V. Úvahy města</a></li>
+<li><a href="#prilohy">VI. Katalog příloh</a></li>
+<li><a href="#kontakty">VII. Kontakty</a></li>
+<li><a href="#cat-01">01 Smlouvy a změny NH</a></li>
+<li><a href="#cat-02">02 Projektant a PD</a></li>
+<li><a href="#cat-03">03 Stavební deník</a></li>
+<li><a href="#cat-04">04 Materiály / TDS</a></li>
+<li><a href="#cat-05">05 Testy a vyjádření</a></li>
+<li><a href="#cat-06">06 Měření 2-EH</a></li>
+<li><a href="#cat-07">07 Reklamace a KHS</a></li>
+    </ul>
+    <p style="margin-top:1rem;font-size:.78rem;color:var(--text-muted);border-top:1px solid var(--border);padding-top:.8rem">
+      Klik = náhled. U každého souboru je i tlačítko Stáhnout. Celý balík = ZIP nahoře.
+    </p>
+  </aside>
+
+  <main class="main">
+    <header class="hero" id="uvod">
+      <div class="memo-label">Spis objednatele pro znalce</div>
+      <h1>MŠ Pionýrská — 2-ethylhexanol v interiéru</h1>
+      <p class="lead">
+        Rekonstrukce ZTI a vytápění (2024). Po předání technický zápach; od 11/2025 opakovaně
+        <strong>2-EH nad limitem 70&nbsp;µg/m³</strong>. Potřebujeme technický pohled:
+        čím to je, jak vzniká, a kde v řetězci <em>PD → provedení → materiál → provoz</em> leží dominantní příčina.
+      </p>
+      <div class="warning-box">
+        <strong>Toto není znalecký posudek.</strong> Je to příběh + očíslované podklady.
+        Úvahy města jsou v sekci III a jsou oddělené od tvrdé evidence.
+      </div>
+      <div class="meta">
+        <span>SoD 79/2024</span>
+        <span>NH stavby s.r.o.</span>
+        <span>PD Ing. Lenka Jerakásová</span>
+        <span><a href="https://zakazky.koprivnice.cz/contract_display_607.html" target="_blank" rel="noopener">E-ZAK 607</a></span>
+      </div>
+      <div class="cta-bar">
+        <a class="cta-dl" href="https://github.com/taiemnik/pionyrska/archive/refs/heads/main.zip">Stáhnout celý balík (ZIP)</a>
+        <a class="cta-home" href="index.html">Úvodní stránka</a>
+      </div>
+    </header>
+
+
+    <section id="pribeh">
+      <span class="section-num">Kapitola I</span>
+      <h2>Příběh spisu</h2>
+      <div class="card">
+        <h3>1. Skutkový rámec</h3>
+        <p>
+          Po rekonstrukci MŠ Pionýrská (<button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button>, zhotovitel NH stavby) se od topné sezóny 2024 objevil technický zápach.
+          Město reklamovalo 13.&nbsp;8.&nbsp;2025 (<button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/02_Reklamace_1_zapach.pdf" data-kind="pdf" title="Zobrazit">Reklamace 1 zapach</button>). Akreditovaná měření ZU Ostrava od 19.&nbsp;11.&nbsp;2025
+          opakovaně prokazují překročení limitu 2-ethylhexanolu (max. <strong>560&nbsp;µg/m³</strong> při limitu <strong>70&nbsp;µg/m³</strong>) —
+          <button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/01_Mereni_ZU_2025-11-19.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2025-11-19</button>. KHS MSK 9.&nbsp;12.&nbsp;2025 pozastavila provoz části MŠ (<button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/05_KHS_prikaz_a_protokol.pdf" data-kind="pdf" title="Zobrazit">KHS prikaz a protokol</button>).
+          NH demontoval nášlapné vrstvy 2–3/2026 <strong>bez uznání odpovědnosti</strong> (<button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/10_NH_vyjadreni_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni sanace</button>); hodnoty klesly,
+          ale 1.&nbsp;7.&nbsp;2026 opět vzrostly na 140–210&nbsp;µg/m³ (<button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/05_Mereni_ZU_2026-07-01.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2026-07-01</button>). Nová krytina dosud není položena.
+        </p>
+        <p>
+          Projekt: <button type="button" class="doc-folder" data-folder="cat-02" title="Zobrazit obsah složky">Projektová dokumentace (PD)</button>. Realizace: <button type="button" class="doc-folder" data-folder="cat-03" title="Zobrazit obsah složky">Stavební deník</button>. Materiály: <button type="button" class="doc-folder" data-folder="cat-04" title="Zobrazit obsah složky">Materiály / TDS</button>. Lab a vyjádření: <button type="button" class="doc-folder" data-folder="cat-05" title="Zobrazit obsah složky">Testy a vyjádření</button>.
+          Komunikace reklamací: <button type="button" class="doc-folder" data-folder="cat-07" title="Zobrazit obsah složky">Reklamace a KHS</button>. Smlouva a ZL: <button type="button" class="doc-folder" data-folder="cat-01" title="Zobrazit obsah složky">Smlouvy a změny NH</button>.
+        </p>
+        <h3>2. Co je tvrdé vs. co je sporné</h3>
+        <div class="two-col">
+          <div>
+            <p><strong>Tvrdé (ve spisu):</strong></p>
+            <ul>
+              <li>5× akreditovaná měření nad limitem (<button type="button" class="doc-folder" data-folder="cat-06" title="Zobrazit obsah složky">Měření 2-EH</button>)</li>
+              <li>Včasná reklamace zápachu (8/2025) a 2-EH (12/2025)</li>
+              <li>KHS příkaz + protokol; zápis o předání (<button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/27_Zapis_o_predani_dila_2024-08-19.pdf" data-kind="pdf" title="Zobrazit">Zapis o predani dila 2024-08-19</button>)</li>
+              <li>Pokles 2-EH po demontáži vrstev NH</li>
+              <li>Gerflor / TESTSTAV / UZIN — lab i vyjádření, <em>bez určení viníka</em></li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>Sporné (pro znalce klíčové):</strong></p>
+            <ul>
+              <li>Dominantní zdroj 2-EH ve skladbě / vzduchu</li>
+              <li>PD vs. provedení vs. materiál vs. provoz</li>
+              <li>Kdo navrhl NEROK 70 (<button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf" data-kind="pdf" title="Zobrazit">27 vinyl NEROK</button> vs. <button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">ZL 22</button>)</li>
+              <li>Role tepelného režimu z PD vůči limitu Gerflor 28&nbsp;°C</li>
+              <li>Proč hodnoty po demontáži znovu rostou (7/2026)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Účel tohoto balíku:</strong> dodat znalci faktický příběh a podklady tak, aby mohl
+          posoudit <em>mechanismus</em> a <em>přičitatelnost</em> v řetězci PD → provedení → materiál → provoz.
+          Není to zadání pro právní kvalifikaci vad.
+        </div>
+      </div>
+    </section>
+
+    <section id="chronologie">
+      <span class="section-num">Kapitola II</span>
+      <h2>Chronologie spisu</h2>
+      <p class="muted">Každý řádek = ověřitelný fakt. Klik na dokument = popup. Pilulka složky = seznam.</p>
+
+      <div class="card">
+        <h3>2024 — smlouva a realizace</h3>
+        <table class="data">
+          <thead><tr><th>Datum</th><th>Událost</th><th>Zdroj</th></tr></thead>
+          <tbody>
+            <tr><td>2. 4. 2024</td><td>Smlouva o dílo č. <strong>79/2024</strong> (ZTI a vytápění)</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td>13. 5. 2024</td><td>Předání staveniště, zahájení díla</td><td><button type="button" class="doc-folder" data-folder="cat-03" title="Zobrazit obsah složky">Stavební deník</button> · SoD čl. 4.1</td></tr>
+            <tr><td>22. 5. 2024</td><td>Dodatek č. 1</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/02_Dodatek-01_NH.pdf" data-kind="pdf" title="Zobrazit">Dodatek-01 NH</button></td></tr>
+            <tr><td>25. 6. 2024</td><td><strong>Návrh materiálu č. 27</strong> — NEROK 70 Gerflor (dle města navrhl zhotovitel)</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/12_Reklamace_mesto.pdf" data-kind="pdf" title="Zobrazit">Reklamace mesto</button> · <button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf" data-kind="pdf" title="Zobrazit">27 vinyl NEROK</button></td></tr>
+            <tr><td>26. 6. 2024</td><td>Dodatek č. 2</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/03_Dodatek-02_NH.pdf" data-kind="pdf" title="Zobrazit">Dodatek-02 NH</button></td></tr>
+            <tr><td>(dodatek 3)</td><td><strong>ZL / změna č. 22</strong> — tenčí/levnější podlahová krytina (rozhodnutí objednatele)</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">ZL 22</button> · <button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/16_Dodatek-03_NH.pdf" data-kind="pdf" title="Zobrazit">Dodatek-03 NH</button></td></tr>
+            <tr><td>1. 8. 2024</td><td>Pokládka podlahy Gerflor NEROK 70 (dle Gerflor report)</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/02_Gerflor_lab_DA-25-0911.pdf" data-kind="pdf" title="Zobrazit">Gerflor lab DA-25-0911</button></td></tr>
+            <tr><td>12. 8. 2024</td><td>Smluvní termín dokončení díla</td><td>SoD čl. 4.3</td></tr>
+            <tr><td><strong>19. 8. 2024</strong></td><td><strong>Předání dokončeného díla</strong> — numerický limit 2-EH tehdy ještě neplatil (vyhl. 43/2025 od 1. 3. 2025)</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/27_Zapis_o_predani_dila_2024-08-19.pdf" data-kind="pdf" title="Zobrazit">Zapis o predani dila 2024-08-19</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>2024/25 — zápach, první reakce</h3>
+        <table class="data">
+          <thead><tr><th>Datum</th><th>Událost</th><th>Zdroj</th></tr></thead>
+          <tbody>
+            <tr><td>Podzim 2024</td><td>Po zahájení topné sezóny vedoucí MŠ hlásí technický zápach; NH: „vymizí“</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/02_Reklamace_1_zapach.pdf" data-kind="pdf" title="Zobrazit">Reklamace 1 zapach</button></td></tr>
+            <tr><td>—</td><td>Zápach přetrvává i při větrání</td><td>email vedoucí MŠ (příloha k 1. reklamaci)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>2025 — reklamace, komunikace, měření</h3>
+        <table class="data">
+          <thead><tr><th>Datum</th><th>Událost</th><th>Zdroj</th></tr></thead>
+          <tbody>
+            <tr><td><strong>13. 8. 2025</strong></td><td><strong>1. reklamace</strong> — technický zápach jako vada díla</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/02_Reklamace_1_zapach.pdf" data-kind="pdf" title="Zobrazit">Reklamace 1 zapach</button></td></tr>
+            <tr><td>13. 8. 2025</td><td>Ohledání s technikem <strong>UZIN</strong>; Sidolux na podlahách; reklamace postoupena Gerflor</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td>14. 8. 2025</td><td>Schůzka na místě — zápach ne všude (herna č. 1 ráno ne)</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td>22. 8. 2025</td><td>Odběr vzorku podlahy Gerflor</td><td><button type="button" class="doc-folder" data-folder="cat-05" title="Zobrazit obsah složky">Testy a vyjádření</button></td></tr>
+            <tr><td>20. 10. 2025</td><td>Město vyzývá NH k doplnění postupu</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/03_Vyzva_doplneni_postupu.pdf" data-kind="pdf" title="Zobrazit">Vyzva doplneni postupu</button></td></tr>
+            <tr><td>22. 10. 2025</td><td>Gerflor odmítá analýzu vzorku — „nadměrná vlhkost podkladu“</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td><strong>30. 10. 2025</strong></td><td>NH: zdroj neidentifikován; nabídka měření SZÚ na náklady NH</td><td><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td><strong>19. 11. 2025</strong></td><td><strong>1. měření ZU</strong> — 2-EH <strong>560</strong> a <strong>77 µg/m³</strong> (limit 70)</td><td><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/01_Mereni_ZU_2025-11-19.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2025-11-19</button></td></tr>
+            <tr><td><strong>9. 12. 2025</strong></td><td><strong>KHS příkaz + protokol</strong> — pozastavení Medvídků + šatny</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/05_KHS_prikaz_a_protokol.pdf" data-kind="pdf" title="Zobrazit">KHS prikaz a protokol</button></td></tr>
+            <tr><td><strong>15. 12. 2025</strong></td><td><strong>2. reklamace</strong> — 2-EH jako vada podlahy; ~8× limit</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/06_Reklamace_2_2EH.pdf" data-kind="pdf" title="Zobrazit">Reklamace 2 2EH</button></td></tr>
+            <tr><td>17. 12. 2025</td><td>NH (advokát): žádost o upřesnění rozsahu</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/07_NH_zadost_upresneni.pdf" data-kind="pdf" title="Zobrazit">NH zadost upresneni</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>2026 — lab, sanace, eskalace komunikace, recidiva</h3>
+        <table class="data">
+          <thead><tr><th>Datum</th><th>Událost</th><th>Zdroj</th></tr></thead>
+          <tbody>
+            <tr><td>6. 1. 2026</td><td><strong>Gerflor lab</strong> — 2-EH vyšší ve vzorku; exogenní sloučeniny</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/02_Gerflor_lab_DA-25-0911.pdf" data-kind="pdf" title="Zobrazit">Gerflor lab DA-25-0911</button></td></tr>
+            <tr><td>8.–13. 1. 2026</td><td><strong>TESTSTAV</strong> — vlhkost, olfaktometrie; neurčí viníka</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/04_TESTSTAV_zprava_0015-26.pdf" data-kind="pdf" title="Zobrazit">TESTSTAV zprava 0015-26</button></td></tr>
+            <tr><td><strong>13. 1. 2026</strong></td><td><strong>Měření ZU</strong> — 340, 250, 300, 240 µg/m³</td><td><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/02_Mereni_ZU_2026-01-13.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2026-01-13</button></td></tr>
+            <tr><td>1/2026</td><td>UZIN CRM 7162 — materiály v pořádku (EC1 / Blue Angel)</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/05_UZIN_CRM7162_odour_complaint.pdf" data-kind="pdf" title="Zobrazit">UZIN CRM7162 odour complaint</button></td></tr>
+            <tr><td><strong>3. 2. 2026</strong></td><td>Město upřesňuje reklamaci</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/09_Reklamace_upresneni.pdf" data-kind="pdf" title="Zobrazit">Reklamace upresneni</button></td></tr>
+            <tr><td><strong>6. 2. 2026</strong></td><td>NH: začne sanaci 9. 2. <strong>bez uznání vady</strong></td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/10_NH_vyjadreni_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni sanace</button></td></tr>
+            <tr><td>9. 2.–11. 3. 2026</td><td>Sanace: demontáž PVC, lepidlo, PE 414, stěrka, větrání</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/11_NH_vyjadreni_II_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni II sanace</button></td></tr>
+            <tr><td><strong>24. 3. 2026</strong></td><td>Měření — pokles na 120, 110, 110, 97 µg/m³</td><td><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/03_Mereni_ZU_2026-03-24.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2026-03-24</button></td></tr>
+            <tr><td><strong>2. 4. 2026</strong></td><td>NH II: tepelná zátěž podkladu; podmínky dohody (zproštění záruky…)</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/11_NH_vyjadreni_II_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni II sanace</button></td></tr>
+            <tr><td>16. 4. 2026</td><td>UZIN: bariéra PE 414; nadlimit po sanaci = možná sekundární kontaminace</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/07_UZIN_vyjadreni_2026-04-16.pdf" data-kind="pdf" title="Zobrazit">UZIN vyjadreni 2026-04-16</button></td></tr>
+            <tr><td><strong>23. 4. 2026</strong></td><td>Město: stále vada; NEROK navrhl NH; odmítá podmínky NH; netrvá na vlhkosti</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/12_Reklamace_mesto.pdf" data-kind="pdf" title="Zobrazit">Reklamace mesto</button></td></tr>
+            <tr><td><strong>28. 4. 2026</strong></td><td>NH III: pokles dokazuje zdroj v odstraněných vrstvách — ne vlastní vinu</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/13_NH_vyjadreni_III.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni III</button></td></tr>
+            <tr><td><strong>13. 5. 2026</strong></td><td>Měření — 100, 80, 74, 61 µg/m³ (stále nad / na hraně limitu)</td><td><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/04_Mereni_ZU_2026-05-13.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2026-05-13</button></td></tr>
+            <tr><td><strong>1. 7. 2026</strong></td><td>Měření — <strong>210, 160, 140 µg/m³</strong> (~2× oproti květnu)</td><td><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/05_Mereni_ZU_2026-07-01.pdf" data-kind="pdf" title="Zobrazit">Mereni ZU 2026-07-01</button></td></tr>
+            <tr><td><strong>20. 7. 2026</strong></td><td>Město vyzývá NH k dalšímu postupu</td><td><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/16_Vysledky_mereni_vyzva_NH.pdf" data-kind="pdf" title="Zobrazit">Vysledky mereni vyzva NH</button></td></tr>
+          </tbody>
+        </table>
+        <div class="hyp-box" style="margin-top:.9rem">
+          <strong>Otevřené chronologické otázky (pro znalce relevantní):</strong>
+          <ol>
+            <li>Co se fyzicky změnilo mezi 13.&nbsp;5. a 1.&nbsp;7.&nbsp;2026 (technologická přestávka / podmínky v objektu)?</li>
+            <li>Byla demontáž dostatečná k odstranění zdroje, nebo zůstal rezervoár (omítky, podklad, okolní vrstvy)?</li>
+            <li>Jaký je vztah topného režimu z PD k TDS Gerflor / UZIN v době užívání?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="komunikace">
+      <span class="section-num">Kapitola III</span>
+      <h2>Aktéři, pozice a komunikace</h2>
+      <p class="muted">Shrnutí <strong>co kdo tvrdí</strong> k 7/2026 — aby znalec viděl, kde se tvrzení střetávají. Podklady: <button type="button" class="doc-folder" data-folder="cat-07" title="Zobrazit obsah složky">Reklamace a KHS</button>, <button type="button" class="doc-folder" data-folder="cat-05" title="Zobrazit obsah složky">Testy a vyjádření</button>.</p>
+
+      <div class="card">
+        <h3>Město Kopřivnice (objednatel)</h3>
+        <table class="data">
+          <thead><tr><th>Téma</th><th>Pozice</th></tr></thead>
+          <tbody>
+            <tr><td>Vada / zdroj</td><td>Nadlimitní 2-EH brání užívání; zdroj v podlahové konstrukci zhotovené NH</td></tr>
+            <tr><td>Vlhkost</td><td>Dříve ano; po TESTSTAV (23.&nbsp;4.&nbsp;2026) <strong>netrvá</strong> na vlhkosti jako primární příčině</td></tr>
+            <tr><td>Materiál NEROK 70</td><td>Navrhl <strong>zhotovitel</strong> (materiál č. 27); město schválilo — <button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/12_Reklamace_mesto.pdf" data-kind="pdf" title="Zobrazit">Reklamace mesto</button>, <button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf" data-kind="pdf" title="Zobrazit">27 vinyl NEROK</button></td></tr>
+            <tr><td>Sanace NH</td><td>Vítá demontáž, ale <strong>odmítá</strong> zproštění záruky a přenesení všech nákladů na město</td></tr>
+            <tr><td>Tepelné přetížení</td><td>Zpochybňuje (zápach i mimo topnou sezónu / jiné argumenty v korespondenci)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>NH stavby s.r.o. (zhotovitel)</h3>
+        <table class="data">
+          <thead><tr><th>Téma</th><th>Pozice</th></tr></thead>
+          <tbody>
+            <tr><td>Odpovědnost</td><td><strong>Neuznává</strong>; „postupoval s odbornou péčí“ — <button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/10_NH_vyjadreni_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni sanace</button>, <button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/11_NH_vyjadreni_II_sanace.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni II sanace</button>, <button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/13_NH_vyjadreni_III.pdf" data-kind="pdf" title="Zobrazit">NH vyjadreni III</button></td></tr>
+            <tr><td>Aktuální linie příčiny</td><td><strong>Tepelná zátěž podkladu</strong> — PD až ~27&nbsp;°C, limit Gerflor 28&nbsp;°C; koberce/nábytek; regulace</td></tr>
+            <tr><td>Dřívější linie</td><td>Vlhkost podkladu (10/2025); Sidolux; vybavení třetích stran — <button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">SoD 79-2024 NH stavby</button></td></tr>
+            <tr><td>Po demontáži</td><td>Pokles 2-EH = zdroj v odstraněných vrstvách, ale <strong>ne vlastní vina</strong></td></tr>
+            <tr><td>Podmínky další spolupráce</td><td>Výběr krytiny městem; město hradí rozdíl; <strong>zproštění záruky</strong>; prohlášení „NH nezavinil“</td></tr>
+            <tr><td>TDS</td><td>Výhrada k autorizaci dozoru (Santarius — dopravní stavby)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Gerflor · UZIN · TESTSTAV</h3>
+        <table class="data">
+          <thead><tr><th>Subjekt</th><th>Co říká</th><th>Zdroj</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Gerflor</strong></td><td>2-EH vyšší ve vzorku z místa; <strong>exogenní</strong> látky; ne vada PVC ex works</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/02_Gerflor_lab_DA-25-0911.pdf" data-kind="pdf" title="Zobrazit">Gerflor lab DA-25-0911</button></td></tr>
+            <tr><td><strong>UZIN</strong></td><td>Materiály OK (CRM 7162); po sanaci možná sekundární kontaminace (4/2026)</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/05_UZIN_CRM7162_odour_complaint.pdf" data-kind="pdf" title="Zobrazit">UZIN CRM7162 odour complaint</button> · <button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/07_UZIN_vyjadreni_2026-04-16.pdf" data-kind="pdf" title="Zobrazit">UZIN vyjadreni 2026-04-16</button></td></tr>
+            <tr><td><strong>TESTSTAV</strong></td><td>Vlhkost potěru mírně nad; zápach silnější u PVC se zbytky lepidla; <strong>neurčí viníka</strong>; doporučí analýzu lepidla</td><td><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/04_TESTSTAV_zprava_0015-26.pdf" data-kind="pdf" title="Zobrazit">TESTSTAV zprava 0015-26</button></td></tr>
+            <tr><td><strong>ZU / KHS</strong></td><td>Měření koncentrací; KHS pozastavila provoz části MŠ</td><td><button type="button" class="doc-folder" data-folder="cat-06" title="Zobrazit obsah složky">Měření 2-EH</button> · <button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/05_KHS_prikaz_a_protokol.pdf" data-kind="pdf" title="Zobrazit">KHS prikaz a protokol</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Matice střetu tvrzení</h3>
+        <table class="data">
+          <thead><tr><th>Otázka</th><th>Město</th><th>NH</th><th>Gerflor / TESTSTAV</th></tr></thead>
+          <tbody>
+            <tr><td>Je 2-EH nad limitem?</td><td>Ano</td><td>Čísla nepopírá</td><td>—</td></tr>
+            <tr><td>Zdroj = podlaha NH?</td><td>Ano</td><td>Zdroj odstraněn demontáží, vina jinde</td><td>Exogenní / lepidlo?</td></tr>
+            <tr><td>Vlhkost = příčina?</td><td>Dříve ano → ne</td><td>Dříve ano → ne</td><td>Zvýšená v potěru, ne závěr o viníkovi</td></tr>
+            <tr><td>Tepelné přetížení?</td><td>Ne (hlavní linie)</td><td><strong>Ano</strong> (aktuální)</td><td>TESTSTAV neuvádí</td></tr>
+            <tr><td>Kdo navrhl NEROK 70?</td><td>NH navrhl, město schválilo</td><td>Město vybralo tenčí variantu (<button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">ZL 22</button>)</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:.7rem">
+          PD a teplotní režim: <button type="button" class="doc-folder" data-folder="cat-02" title="Zobrazit obsah složky">Projektová dokumentace (PD)</button>. Skladba materiálů: <button type="button" class="doc-folder" data-folder="cat-04" title="Zobrazit obsah složky">Materiály / TDS</button>. Deník provedení: <button type="button" class="doc-folder" data-folder="cat-03" title="Zobrazit obsah složky">Stavební deník</button>.
+        </p>
+      </div>
+    </section>
+
+
+    <section id="otazky">
+      <span class="section-num">Kapitola IV</span>
+      <h2>Co potřebujeme od znalce</h2>
+      <div class="card">
+        <ol>
+          <li><strong>Čím to je</strong> — dominantní zdroj 2-EH ve skladbě / vzduchu.</li>
+          <li><strong>Jak vzniká a uvolňuje se</strong> — mechanismus; topná sezóna; pokles po demontáži; nárůst 7/2026.</li>
+          <li><strong>Jak to vzniklo v tomto díle</strong> — <button type="button" class="doc-folder" data-folder="cat-02" title="Zobrazit obsah složky">Projektová dokumentace (PD)</button> + <button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">ZL 22</button> + <button type="button" class="doc-folder" data-folder="cat-03" title="Zobrazit obsah složky">Stavební deník</button> + <button type="button" class="doc-folder" data-folder="cat-04" title="Zobrazit obsah složky">Materiály / TDS</button> + <button type="button" class="doc-folder" data-folder="cat-05" title="Zobrazit obsah složky">Testy a vyjádření</button> vůči realizaci.</li>
+          <li><strong>Přičitatelnost (fakticky)</strong>: A&nbsp;PD · B&nbsp;provedení NH · C&nbsp;materiál · D&nbsp;provoz · E&nbsp;kombinace (s váhami).</li>
+          <li><strong>Co ještě změřit / odebrat</strong> na místě.</li>
+        </ol>
+        <p><em>Ústřední otázka:</em> Bylo to špatně naprojektované, nebo špatně provedené — nebo obojí / ani jedno?</p>
+      </div>
+    </section>
+
+    <section id="uvahy">
+      <span class="section-num">Kapitola V</span>
+      <h2>Úvahy a domněnky města</h2>
+      <div class="hyp-box"><strong>Nejsou znaleckým zjištěním.</strong> Pracovní hypotézy objednatele — oddělené od tvrdé evidence výše.</div>
+      <div class="card">
+        <ul>
+          <li>Pokles 2-EH po demontáži naznačuje zdroj ve <strong>vrstvách podlahy</strong> — neurčí sám o sobě PD vs. provedení vs. materiál.</li>
+          <li>NH argumentuje teplotami z PD blízko limitu Gerflor — ověřte, zda návrh vytápění koliduje s TDS / praxí.</li>
+          <li>Spor „kdo navrhl NEROK 70“ (<button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf" data-kind="pdf" title="Zobrazit">27 vinyl NEROK</button> vs. <button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">ZL 22</button>) je fakticky sporný.</li>
+          <li>TESTSTAV / Gerflor <strong>neoznačili viníka</strong>; vlhkost potěru mírně nad, zápach u lepidla = indície.</li>
+          <li>Recidiva 7/2026: zůstal zdroj, nebo mechanismus stále běží.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section id="prilohy">
+      <span class="section-num">Kapitola VI</span>
+      <h2>Katalog příloh</h2>
+      <p class="muted">Soubory v <code>prilohy/</code>. Čísla <strong>01_</strong>, <strong>02_</strong>… = chronologické pořadí ve složce. Klik na dokument = náhled; v příběhu klik na pilulku složky = seznam.</p>
+      <div class="card" id="cat-01"><h3>01 Smlouvy a změny NH <button type="button" class="doc-folder" data-folder="cat-01" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">27 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/01_SoD_79-2024_NH_stavby.pdf" data-kind="pdf" title="Zobrazit">01 — SoD 79-2024 NH stavby</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/02_Dodatek-01_NH.pdf" data-kind="pdf" title="Zobrazit">02 — Dodatek-01 NH</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/03_Dodatek-02_NH.pdf" data-kind="pdf" title="Zobrazit">03 — Dodatek-02 NH</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/04_ZL_15.pdf" data-kind="pdf" title="Zobrazit">04 — ZL 15</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/05_ZL_15.pdf" data-kind="pdf" title="Zobrazit">05 — ZL 15</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/06_ZL_16.pdf" data-kind="pdf" title="Zobrazit">06 — ZL 16</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/07_ZL_17.pdf" data-kind="pdf" title="Zobrazit">07 — ZL 17</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/08_ZL_18.pdf" data-kind="pdf" title="Zobrazit">08 — ZL 18</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/09_ZL_19.pdf" data-kind="pdf" title="Zobrazit">09 — ZL 19</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/10_ZL_19.pdf" data-kind="pdf" title="Zobrazit">10 — ZL 19</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/11_ZL_20.pdf" data-kind="pdf" title="Zobrazit">11 — ZL 20</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/12_ZL_21.pdf" data-kind="pdf" title="Zobrazit">12 — ZL 21</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/13_ZL_22.pdf" data-kind="pdf" title="Zobrazit">13 — ZL 22</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/14_ZL_23.pdf" data-kind="pdf" title="Zobrazit">14 — ZL 23</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/15_ZL_24.pdf" data-kind="pdf" title="Zobrazit">15 — ZL 24</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/16_Dodatek-03_NH.pdf" data-kind="pdf" title="Zobrazit">16 — Dodatek-03 NH</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/17_Dodatek-03_NH.pdf" data-kind="pdf" title="Zobrazit">17 — Dodatek-03 NH</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/18_ZL_25.pdf" data-kind="pdf" title="Zobrazit">18 — ZL 25</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/19_ZL_26.pdf" data-kind="pdf" title="Zobrazit">19 — ZL 26</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/20_ZL_27.pdf" data-kind="pdf" title="Zobrazit">20 — ZL 27</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/21_ZL_27.pdf" data-kind="pdf" title="Zobrazit">21 — ZL 27</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/22_ZL_28.pdf" data-kind="pdf" title="Zobrazit">22 — ZL 28</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/23_ZL_29.pdf" data-kind="pdf" title="Zobrazit">23 — ZL 29</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/24_ZL_30.pdf" data-kind="pdf" title="Zobrazit">24 — ZL 30</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/25_ZL_31.pdf" data-kind="pdf" title="Zobrazit">25 — ZL 31</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/26_Dodatek-04_NH.pdf" data-kind="pdf" title="Zobrazit">26 — Dodatek-04 NH</button></li><li><button type="button" class="doc-open" data-src="prilohy/01_Smlouvy-zmeny-NH/27_Zapis_o_predani_dila_2024-08-19.pdf" data-kind="pdf" title="Zobrazit">27 — Zapis o predani dila 2024-08-19</button></li></ul></div><div class="card" id="cat-02"><h3>02 Projektant a PD <button type="button" class="doc-folder" data-folder="cat-02" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">49 dokumentů · chronologicky</p><ul class="docs"><li><a class="file-link" href="prilohy/02_Projektant-a-PD/01_220111_-_MŠ_Pionýrská_-rekonstrukce_ZTI_a_vytápění,_ul._Pion.xlsx" target="_blank" rel="noopener" title="Otevřít">01 — 220111 - MŠ Pionýrská -rekonstrukce ZTI a vytápění, ul. Pion</a></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/02_D.1.4.2_Výkaz_výměr.xlsx" target="_blank" rel="noopener" title="Otevřít">02 — D.1.4.2 Výkaz výměr</a></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/03_Příloha_č._1_PD_MŠ_Pionýrská_Rekon._ZTI_a_vytápění.rar" target="_blank" rel="noopener" title="Otevřít">03 — Příloha č. 1 PD MŠ Pionýrská Rekon. ZTI a vytápění</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/04_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_A.Průvodní_zpráva.pdf" data-kind="pdf" title="Zobrazit">04 — rozbaleno  220111-MŠ Pionýrská,Kopřivnice A.Průvodní zpráva</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/05_rozbaleno__220111-MŠ_Pionýrská,Kopřivnice_B.Souhrnná_technick.pdf" data-kind="pdf" title="Zobrazit">05 — rozbaleno  220111-MŠ Pionýrská,Kopřivnice B.Souhrnná technick</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/06_D.1.1__101-Kopřivnice,MŠ_Pionýrská_Rekons._ZTI_a_vytápění.pdf" data-kind="pdf" title="Zobrazit">06 — D.1.1  101-Kopřivnice,MŠ Pionýrská Rekons. ZTI a vytápění</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/07_D.1.1__102-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">07 — D.1.1  102-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/08_D.1.1__103-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">08 — D.1.1  103-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/09_D.1.1__104-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">09 — D.1.1  104-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/10_D.1.1__105-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">10 — D.1.1  105-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/11_D.1.1__106-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">11 — D.1.1  106-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/12_D.1.4.1__300-MŠ_Pionýrská,Kopřivnice_vytápění_seznam.pdf" data-kind="pdf" title="Zobrazit">12 — D.1.4.1  300-MŠ Pionýrská,Kopřivnice vytápění seznam</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/13_D.1.4.1__301-MŠ_Pionýrská,Kopřivnice_vytápění_TZ.pdf" data-kind="pdf" title="Zobrazit">13 — D.1.4.1  301-MŠ Pionýrská,Kopřivnice vytápění TZ</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/14_D.1.4.1__301A-MŠ_Pionýrská,Kopřivnice_vytápění_Výpočet_tepe.pdf" data-kind="pdf" title="Zobrazit">14 — D.1.4.1  301A-MŠ Pionýrská,Kopřivnice vytápění Výpočet tepe</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/15_D.1.4.1__301B-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf" data-kind="pdf" title="Zobrazit">15 — D.1.4.1  301B-MŠ Pionýrská,Kopřivnice vytápění Potřeba ener</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/16_D.1.4.1__301C-MŠ_Pionýrská,Kopřivnice_vytápění_Potřeba_ener.pdf" data-kind="pdf" title="Zobrazit">16 — D.1.4.1  301C-MŠ Pionýrská,Kopřivnice vytápění Potřeba ener</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/17_D.1.4.1__301D-MŠ_Pionýrská,Kopřivnice_Podlahové_vytápění_Ta.pdf" data-kind="pdf" title="Zobrazit">17 — D.1.4.1  301D-MŠ Pionýrská,Kopřivnice Podlahové vytápění Ta</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/18_D.1.4.1__302Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">18 — D.1.4.1  302Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/19_D.1.4.1__303-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">19 — D.1.4.1  303-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/20_D.1.4.1__304-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">20 — D.1.4.1  304-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/21_D.1.4.1__305-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">21 — D.1.4.1  305-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/22_D.1.4.1__306-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">22 — D.1.4.1  306-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/23_D.1.4.2__400-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">23 — D.1.4.2  400-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/24_D.1.4.2__401-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI.pdf" data-kind="pdf" title="Zobrazit">24 — D.1.4.2  401-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/25_D.1.4.2__402-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">25 — D.1.4.2  402-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/26_D.1.4.2__403-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">26 — D.1.4.2  403-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/27_D.1.4.2__404-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">27 — D.1.4.2  404-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/28_D.1.4.2__405-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">28 — D.1.4.2  405-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/29_D.1.4.2__406-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">29 — D.1.4.2  406-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/30_D.1.4.2__407-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">30 — D.1.4.2  407-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/31_D.1.4.2__408-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">31 — D.1.4.2  408-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/32_D.1.4.2__409-Kopřivnice-MŠ_Pionýrská-_rekostrukce_UT_a_ZTI-.pdf" data-kind="pdf" title="Zobrazit">32 — D.1.4.2  409-Kopřivnice-MŠ Pionýrská- rekostrukce UT a ZTI-</button></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/33_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.docx" target="_blank" rel="noopener" title="Otevřít">33 — D.1.4.2 Mě  D.1.4.2-01 Technická zpráva</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/34_D.1.4.2 Mě__D.1.4.2-01_Technická_zpráva.pdf" data-kind="pdf" title="Zobrazit">34 — D.1.4.2 Mě  D.1.4.2-01 Technická zpráva</button></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/35_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.dwg" target="_blank" rel="noopener" title="Otevřít">35 — D.1.4.2 Mě  D.1.4.2-02 Technologické schéma strojovny</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/36_D.1.4.2 Mě__D.1.4.2-02_Technologické_schéma_strojovny.pdf" data-kind="pdf" title="Zobrazit">36 — D.1.4.2 Mě  D.1.4.2-02 Technologické schéma strojovny</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/37_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.pdf" data-kind="pdf" title="Zobrazit">37 — D.1.4.2 Mě  D.1.4.2-03 Konfigurace datových bodů RMAR1</button></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/38_D.1.4.2 Mě__D.1.4.2-03_Konfigurace_datových_bodů_RMAR1.xlsx" target="_blank" rel="noopener" title="Otevřít">38 — D.1.4.2 Mě  D.1.4.2-03 Konfigurace datových bodů RMAR1</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/39_D.1.4.2 Mě__D.1.4.2-04_Schéma_rozvaděče_RMAR1.pdf" data-kind="pdf" title="Zobrazit">39 — D.1.4.2 Mě  D.1.4.2-04 Schéma rozvaděče RMAR1</button></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/40_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.dwg" target="_blank" rel="noopener" title="Otevřít">40 — D.1.4.2 Mě  D.1.4.2-05 Půdorys 1PP strojovny</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/41_D.1.4.2 Mě__D.1.4.2-05_Půdorys_1PP_strojovny.pdf" data-kind="pdf" title="Zobrazit">41 — D.1.4.2 Mě  D.1.4.2-05 Půdorys 1PP strojovny</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/42_D.1.4.2 Mě__D.1.4.2_Obsah_dokumentace.pdf" data-kind="pdf" title="Zobrazit">42 — D.1.4.2 Mě  D.1.4.2 Obsah dokumentace</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/43_D.1.4.2 Mě__D.1.4.2_Titulní_list.pdf" data-kind="pdf" title="Zobrazit">43 — D.1.4.2 Mě  D.1.4.2 Titulní list</button></li><li><a class="file-link" href="prilohy/02_Projektant-a-PD/44_D.1.4.2 Mě__D.1.4.2_Titulní_listy.dwg" target="_blank" rel="noopener" title="Otevřít">44 — D.1.4.2 Mě  D.1.4.2 Titulní listy</a></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/45_D.1.3__22-017_MŠ_Pionýrská_-_ZTI_a_vytápění,_Kopřivnice_D.pdf" data-kind="pdf" title="Zobrazit">45 — D.1.3  22-017 MŠ Pionýrská - ZTI a vytápění, Kopřivnice D</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/46_D.1.3__22-017_titulka_MŠ_Pionýrská_Kopřivnice_DSP.pdf" data-kind="pdf" title="Zobrazit">46 — D.1.3  22-017 titulka MŠ Pionýrská Kopřivnice DSP</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/47_PD_smlouva_Jerakasova.pdf" data-kind="pdf" title="Zobrazit">47 — PD smlouva Jerakasova</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/48_PD_dodatek_1_Jerakasova.pdf" data-kind="pdf" title="Zobrazit">48 — PD dodatek 1 Jerakasova</button></li><li><button type="button" class="doc-open" data-src="prilohy/02_Projektant-a-PD/49_TDS_prikazni_smlouva_podepsana.pdf" data-kind="pdf" title="Zobrazit">49 — TDS prikazni smlouva podepsana</button></li></ul></div><div class="card" id="cat-03"><h3>03 Stavební deník <button type="button" class="doc-folder" data-folder="cat-03" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">18 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/01_Stavebni_denik_komplet.pdf" data-kind="pdf" title="Zobrazit">01 — Stavebni denik komplet</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/02_Stavebni_denik_11801-11806.pdf" data-kind="pdf" title="Zobrazit">02 — Stavebni denik 11801-11806</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/03_Stavebni_denik_list_1.pdf" data-kind="pdf" title="Zobrazit">03 — Stavebni denik list 1</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/04_Foto_predani_staveniste_2024-05-13.jpg" data-kind="image" title="Zobrazit">04 — Foto predani staveniste 2024-05-13</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/05_Stavebni_denik_sken_0001.pdf" data-kind="pdf" title="Zobrazit">05 — Stavebni denik sken 0001</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/06_Stavebni_denik_sken_0002.pdf" data-kind="pdf" title="Zobrazit">06 — Stavebni denik sken 0002</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/07_Stavebni_denik_sken_0003.pdf" data-kind="pdf" title="Zobrazit">07 — Stavebni denik sken 0003</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/08_Stavebni_denik_sken_0004.pdf" data-kind="pdf" title="Zobrazit">08 — Stavebni denik sken 0004</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/09_Stavebni_denik_sken_0005.pdf" data-kind="pdf" title="Zobrazit">09 — Stavebni denik sken 0005</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/10_Stavebni_denik_sken_0006.pdf" data-kind="pdf" title="Zobrazit">10 — Stavebni denik sken 0006</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/11_Stavebni_denik_sken_0007.pdf" data-kind="pdf" title="Zobrazit">11 — Stavebni denik sken 0007</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/12_Stavebni_denik_sken_0008.pdf" data-kind="pdf" title="Zobrazit">12 — Stavebni denik sken 0008</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/13_Stavebni_denik_sken_0009.pdf" data-kind="pdf" title="Zobrazit">13 — Stavebni denik sken 0009</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/14_Stavebni_denik_sken_0010.pdf" data-kind="pdf" title="Zobrazit">14 — Stavebni denik sken 0010</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/15_Stavebni_denik_sken_0011.pdf" data-kind="pdf" title="Zobrazit">15 — Stavebni denik sken 0011</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/16_Stavebni_denik_sken_0012.pdf" data-kind="pdf" title="Zobrazit">16 — Stavebni denik sken 0012</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/17_Stavebni_denik_sken_0013.pdf" data-kind="pdf" title="Zobrazit">17 — Stavebni denik sken 0013</button></li><li><button type="button" class="doc-open" data-src="prilohy/03_Stavebni-denik/18_Stavebni_denik_sken_0014.pdf" data-kind="pdf" title="Zobrazit">18 — Stavebni denik sken 0014</button></li></ul></div><div class="card" id="cat-04"><h3>04 Materiály / TDS <button type="button" class="doc-folder" data-folder="cat-04" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">13 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/01_NPS_deska_podlahove_vytapeni.pdf" data-kind="pdf" title="Zobrazit">01 — NPS deska podlahove vytapeni</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/02_EPS200.pdf" data-kind="pdf" title="Zobrazit">02 — EPS200</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/03_24_Beton-1.pdf" data-kind="pdf" title="Zobrazit">03 — 24 Beton-1</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/04_24_Trubka_pro_podlahové_vytápění-1.pdf" data-kind="pdf" title="Zobrazit">04 — 24 Trubka pro podlahové vytápění-1</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/05_27_vinyl_NEROK.pdf" data-kind="pdf" title="Zobrazit">05 — 27 vinyl NEROK</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/06_29_Lepidlo_na_vinyl.pdf" data-kind="pdf" title="Zobrazit">06 — 29 Lepidlo na vinyl</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/07_Fermacell.pdf" data-kind="pdf" title="Zobrazit">07 — Fermacell</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/08_Koberec_ATOZ.pdf" data-kind="pdf" title="Zobrazit">08 — Koberec ATOZ</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/09_UZIN_KE2000S_TDS.pdf" data-kind="pdf" title="Zobrazit">09 — UZIN KE2000S TDS</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/10_UZIN_PE480_TDS.pdf" data-kind="pdf" title="Zobrazit">10 — UZIN PE480 TDS</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/11_UZIN_PE480_navod.pdf" data-kind="pdf" title="Zobrazit">11 — UZIN PE480 navod</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/12_Gerflor-vyber-krytiny.pdf" data-kind="pdf" title="Zobrazit">12 — Gerflor-vyber-krytiny</button></li><li><button type="button" class="doc-open" data-src="prilohy/04_Materialy-TDS/13_Srovnani-krytin.pdf" data-kind="pdf" title="Zobrazit">13 — Srovnani-krytin</button></li></ul></div><div class="card" id="cat-05"><h3>05 Testy a vyjádření <button type="button" class="doc-folder" data-folder="cat-05" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">7 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/01_UZIN_doporuceni_lepidla_Gerflor_2019.pdf" data-kind="pdf" title="Zobrazit">01 — UZIN doporuceni lepidla Gerflor 2019</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/02_Gerflor_lab_DA-25-0911.pdf" data-kind="pdf" title="Zobrazit">02 — Gerflor lab DA-25-0911</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/03_TESTSTAV_zapis_vzorku.pdf" data-kind="pdf" title="Zobrazit">03 — TESTSTAV zapis vzorku</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/04_TESTSTAV_zprava_0015-26.pdf" data-kind="pdf" title="Zobrazit">04 — TESTSTAV zprava 0015-26</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/05_UZIN_CRM7162_odour_complaint.pdf" data-kind="pdf" title="Zobrazit">05 — UZIN CRM7162 odour complaint</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/06_Komunikace_kombinace_materialu.pdf" data-kind="pdf" title="Zobrazit">06 — Komunikace kombinace materialu</button></li><li><button type="button" class="doc-open" data-src="prilohy/05_Testy-vyjadreni/07_UZIN_vyjadreni_2026-04-16.pdf" data-kind="pdf" title="Zobrazit">07 — UZIN vyjadreni 2026-04-16</button></li></ul></div><div class="card" id="cat-06"><h3>06 Měření 2-EH <button type="button" class="doc-folder" data-folder="cat-06" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">5 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/01_Mereni_ZU_2025-11-19.pdf" data-kind="pdf" title="Zobrazit">01 — Mereni ZU 2025-11-19</button></li><li><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/02_Mereni_ZU_2026-01-13.pdf" data-kind="pdf" title="Zobrazit">02 — Mereni ZU 2026-01-13</button></li><li><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/03_Mereni_ZU_2026-03-24.pdf" data-kind="pdf" title="Zobrazit">03 — Mereni ZU 2026-03-24</button></li><li><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/04_Mereni_ZU_2026-05-13.pdf" data-kind="pdf" title="Zobrazit">04 — Mereni ZU 2026-05-13</button></li><li><button type="button" class="doc-open" data-src="prilohy/06_Mereni-2EH/05_Mereni_ZU_2026-07-01.pdf" data-kind="pdf" title="Zobrazit">05 — Mereni ZU 2026-07-01</button></li></ul></div><div class="card" id="cat-07"><h3>07 Reklamace a KHS <button type="button" class="doc-folder" data-folder="cat-07" title="Zobrazit obsah složky">Obsah složky</button></h3><p class="muted">16 dokumentů · chronologicky</p><ul class="docs"><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/01_Gerflor_instrukce_pokladka_max28C.pdf" data-kind="pdf" title="Zobrazit">01 — Gerflor instrukce pokladka max28C</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/02_Reklamace_1_zapach.pdf" data-kind="pdf" title="Zobrazit">02 — Reklamace 1 zapach</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/03_Vyzva_doplneni_postupu.pdf" data-kind="pdf" title="Zobrazit">03 — Vyzva doplneni postupu</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/04_NH_stav_reklamace.pdf" data-kind="pdf" title="Zobrazit">04 — NH stav reklamace</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/05_KHS_prikaz_a_protokol.pdf" data-kind="pdf" title="Zobrazit">05 — KHS prikaz a protokol</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/06_Reklamace_2_2EH.pdf" data-kind="pdf" title="Zobrazit">06 — Reklamace 2 2EH</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/07_NH_zadost_upresneni.pdf" data-kind="pdf" title="Zobrazit">07 — NH zadost upresneni</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/08_foto_třídy_3.jpeg" data-kind="image" title="Zobrazit">08 — foto třídy 3</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/09_Reklamace_upresneni.pdf" data-kind="pdf" title="Zobrazit">09 — Reklamace upresneni</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/10_NH_vyjadreni_sanace.pdf" data-kind="pdf" title="Zobrazit">10 — NH vyjadreni sanace</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/11_NH_vyjadreni_II_sanace.pdf" data-kind="pdf" title="Zobrazit">11 — NH vyjadreni II sanace</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/12_Reklamace_mesto.pdf" data-kind="pdf" title="Zobrazit">12 — Reklamace mesto</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/13_NH_vyjadreni_III.pdf" data-kind="pdf" title="Zobrazit">13 — NH vyjadreni III</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/14_Pozvanka_jednani.pdf" data-kind="pdf" title="Zobrazit">14 — Pozvanka jednani</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/15_NH_mail_jednani.pdf" data-kind="pdf" title="Zobrazit">15 — NH mail jednani</button></li><li><button type="button" class="doc-open" data-src="prilohy/07_Reklamace-KHS/16_Vysledky_mereni_vyzva_NH.pdf" data-kind="pdf" title="Zobrazit">16 — Vysledky mereni vyzva NH</button></li></ul></div>
+    </section>
+
+    <section id="kontakty">
+      <span class="section-num">Kapitola VII</span>
+      <h2>Kontakty — doplnění podkladů</h2>
+      <div class="card contacts">
+        <div class="contact-card">
+          <strong>Ing. Adam Ondrašík</strong><br>
+          vedoucí odboru majetku města<br>
+          tel. +420 556 879 790, +420 705 601 900<br>
+          <a href="mailto:adam.ondrasik@koprivnice.cz">adam.ondrasik@koprivnice.cz</a>
+        </div>
+        <div class="contact-card">
+          <strong>Mgr. Bc. Josef Procházka</strong><br>
+          tajemník<br>
+          tel. +420 556 879 415, +420 603 470 335<br>
+          <a href="mailto:josef.prochazka@koprivnice.cz">josef.prochazka@koprivnice.cz</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="doc-viewer" class="doc-viewer hidden" aria-hidden="true">
+  <div class="doc-viewer-backdrop" id="doc-viewer-backdrop"></div>
+  <div class="doc-viewer-panel" role="dialog" aria-modal="true" aria-labelledby="doc-viewer-title">
+    <div class="doc-viewer-header">
+      <h3 id="doc-viewer-title">Dokument</h3>
+      <div class="doc-viewer-actions">
+        <a id="doc-viewer-tab" href="#" target="_blank" rel="noopener" download>Stáhnout soubor</a>
+        <button type="button" id="doc-viewer-close" aria-label="Zavřít">×</button>
+      </div>
+    </div>
+    <iframe id="doc-viewer-frame" title="Náhled PDF"></iframe>
+    <img id="doc-viewer-image" alt="">
+  </div>
+</div>
+
+<div id="folder-viewer" class="folder-viewer hidden" aria-hidden="true">
+  <div class="folder-viewer-backdrop" id="folder-viewer-backdrop"></div>
+  <div class="folder-viewer-panel" role="dialog" aria-modal="true" aria-labelledby="folder-viewer-title">
+    <div class="folder-viewer-header">
+      <h3 id="folder-viewer-title">Složka</h3>
+      <div class="folder-viewer-actions">
+        <a id="folder-viewer-jump" href="#prilohy">V katalogu</a>
+        <button type="button" id="folder-viewer-close" aria-label="Zavřít">×</button>
+      </div>
+    </div>
+    <div id="folder-viewer-list"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var viewer = document.getElementById("doc-viewer");
+  var frame = document.getElementById("doc-viewer-frame");
+  var img = document.getElementById("doc-viewer-image");
+  var title = document.getElementById("doc-viewer-title");
+  var tab = document.getElementById("doc-viewer-tab");
+  var closeBtn = document.getElementById("doc-viewer-close");
+  var backdrop = document.getElementById("doc-viewer-backdrop");
+
+  var folderViewer = document.getElementById("folder-viewer");
+  var folderTitle = document.getElementById("folder-viewer-title");
+  var folderList = document.getElementById("folder-viewer-list");
+  var folderClose = document.getElementById("folder-viewer-close");
+  var folderBackdrop = document.getElementById("folder-viewer-backdrop");
+  var folderJump = document.getElementById("folder-viewer-jump");
+
+  function syncBodyScroll() {
+    var anyOpen = !viewer.classList.contains("hidden") || !folderViewer.classList.contains("hidden");
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+  }
+
+  function hideAll() {
+    frame.style.display = "none";
+    frame.src = "about:blank";
+    img.classList.remove("visible");
+    img.removeAttribute("src");
+  }
+
+  function openDoc(src, kind, label) {
+    title.textContent = label || src.split("/").pop();
+    tab.href = src;
+    viewer.classList.remove("hidden");
+    viewer.setAttribute("aria-hidden", "false");
+    syncBodyScroll();
+    hideAll();
+    if (kind === "image") {
+      img.src = src;
+      img.classList.add("visible");
+    } else {
+      frame.style.display = "block";
+      frame.src = src;
+    }
+  }
+
+  function closeDoc() {
+    viewer.classList.add("hidden");
+    viewer.setAttribute("aria-hidden", "true");
+    hideAll();
+    syncBodyScroll();
+  }
+
+  function openFolder(anchor, label) {
+    var card = document.getElementById(anchor);
+    if (!card) return;
+    var list = card.querySelector("ul.docs");
+    var heading = card.querySelector("h3");
+    folderTitle.textContent = label || (heading ? heading.textContent : "Složka");
+    folderJump.href = "#" + anchor;
+    var count = list ? list.querySelectorAll("li").length : 0;
+    folderList.innerHTML = "";
+    var hint = document.createElement("p");
+    hint.className = "folder-hint";
+    hint.textContent = count + " dokumentů · chronologicky · klik otevře náhled";
+    folderList.appendChild(hint);
+    if (list) folderList.appendChild(list.cloneNode(true));
+    folderViewer.classList.remove("hidden");
+    folderViewer.setAttribute("aria-hidden", "false");
+    syncBodyScroll();
+    enhanceDocRows(folderList);
+  }
+
+  function closeFolder() {
+    folderViewer.classList.add("hidden");
+    folderViewer.setAttribute("aria-hidden", "true");
+    folderList.innerHTML = "";
+    syncBodyScroll();
+  }
+
+  document.addEventListener("click", function (e) {
+    var foldBtn = e.target.closest("button.doc-folder");
+    if (foldBtn) {
+      e.preventDefault();
+      openFolder(foldBtn.getAttribute("data-folder"), foldBtn.textContent.trim());
+      return;
+    }
+    var btn = e.target.closest(".doc-open");
+    if (btn) {
+      e.preventDefault();
+      openDoc(btn.getAttribute("data-src"), btn.getAttribute("data-kind") || "pdf", btn.textContent.trim());
+      return;
+    }
+    if (e.target === closeBtn || e.target === backdrop) { closeDoc(); return; }
+    if (e.target === folderClose || e.target === folderBackdrop) { closeFolder(); return; }
+    if (e.target === folderJump) { closeFolder(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!viewer.classList.contains("hidden")) { closeDoc(); return; }
+    if (!folderViewer.classList.contains("hidden")) closeFolder();
+  });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+
+  function setActive(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
+  function updateActive() {
+    if (!sections.length) return;
+    var marker = window.scrollY + Math.min(140, window.innerHeight * 0.22);
+    var current = sections[0].id;
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) current = sections[i].id;
+    }
+    setActive(current);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { updateActive(); ticking = false; });
+  }, { passive: true });
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function () { setActive(a.getAttribute("href").slice(1)); });
+  });
+
+  function enhanceDocRows(root) {
+    (root || document).querySelectorAll("ul.docs li").forEach(function (li) {
+      if (li.querySelector(".doc-dl")) return;
+      var btn = li.querySelector(".doc-open, a.file-link");
+      if (!btn) return;
+      var src = btn.getAttribute("data-src") || btn.getAttribute("href");
+      if (!src) return;
+      var wrap = document.createElement("span");
+      wrap.className = "doc-actions";
+      btn.parentNode.insertBefore(wrap, btn);
+      wrap.appendChild(btn);
+      var dl = document.createElement("a");
+      dl.className = "doc-dl";
+      dl.href = src;
+      dl.setAttribute("download", "");
+      dl.textContent = "Stáhnout";
+      wrap.appendChild(dl);
+    });
+  }
+  enhanceDocRows(document);
+
+  updateActive();
+})();
+</script>
+</body>
+</html>
